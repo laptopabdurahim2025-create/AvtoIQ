@@ -9,6 +9,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { useEffect, useState } from "react";
+import { ExamContentGuard } from "../components/ExamContentGuard";
 import {
   DASHBOARD_LIGHTS,
   type DashboardLightItem,
@@ -126,62 +127,64 @@ export function DashboardLightsPage() {
                 <span>Ball: {quizScore}</span>
               </div>
 
-              <div className="my-6 flex flex-col items-center">
-                <div
-                  className={`flex h-24 w-24 items-center justify-center rounded-3xl border-2 font-mono text-lg font-black shadow-inner ${badgeStyle(
-                    quizItems[quizIndex].target.severity
-                  )}`}
-                >
-                  {quizItems[quizIndex].target.symbolText}
-                </div>
-                <p className="mt-3 text-xs font-semibold text-slate-500">
-                  {quizItems[quizIndex].target.severityLabel}
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 gap-2.5">
-                {quizItems[quizIndex].options.map((opt) => {
-                  const chosen = selectedGuess === opt.id;
-                  const right = opt.id === quizItems[quizIndex].target.id;
-                  let cls =
-                    "border-slate-200 bg-slate-50 hover:border-brand-400 dark:border-slate-800 dark:bg-slate-950";
-                  if (selectedGuess) {
-                    if (right) cls = "border-emerald-500 bg-emerald-50 text-emerald-900";
-                    else if (chosen) cls = "border-rose-500 bg-rose-50 text-rose-900";
-                  }
-                  return (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      onClick={() => handleGuess(opt.id)}
-                      className={`flex items-center justify-between rounded-2xl border p-3.5 text-left text-xs font-bold transition ${cls}`}
-                    >
-                      <span>{opt.name}</span>
-                      {selectedGuess && right && <CheckCircle2 className="h-4 w-4 text-emerald-600" />}
-                      {selectedGuess && chosen && !right && <XCircle className="h-4 w-4 text-rose-600" />}
-                    </button>
-                  );
-                })}
-              </div>
-
-              {selectedGuess && (
-                <div className="mt-5 flex justify-end">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (quizIndex + 1 >= quizItems.length) {
-                        setQuizIndex(quizItems.length);
-                      } else {
-                        setQuizIndex((i) => i + 1);
-                        setSelectedGuess(null);
-                      }
-                    }}
-                    className="rounded-xl bg-brand-600 px-5 py-2.5 text-xs font-bold text-white"
+              <ExamContentGuard label="Panel chiroqlari testi himoyalangan">
+                <div className="my-6 flex flex-col items-center">
+                  <div
+                    className={`flex h-24 w-24 items-center justify-center rounded-3xl border-2 font-mono text-lg font-black shadow-inner ${badgeStyle(
+                      quizItems[quizIndex].target.severity
+                    )}`}
                   >
-                    Keyingi →
-                  </button>
+                    {quizItems[quizIndex].target.symbolText}
+                  </div>
+                  <p className="mt-3 text-xs font-semibold text-slate-500">
+                    {quizItems[quizIndex].target.severityLabel}
+                  </p>
                 </div>
-              )}
+
+                <div className="grid grid-cols-1 gap-2.5">
+                  {quizItems[quizIndex].options.map((opt) => {
+                    const chosen = selectedGuess === opt.id;
+                    const right = opt.id === quizItems[quizIndex].target.id;
+                    let cls =
+                      "border-slate-200 bg-slate-50 text-slate-900 hover:border-brand-400 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100";
+                    if (selectedGuess) {
+                      if (right) cls = "border-emerald-500 bg-emerald-50 text-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-200";
+                      else if (chosen) cls = "border-rose-500 bg-rose-50 text-rose-900 dark:bg-rose-950/60 dark:text-rose-200";
+                    }
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => handleGuess(opt.id)}
+                        className={`flex items-center justify-between rounded-2xl border p-3.5 text-left text-xs font-bold transition ${cls}`}
+                      >
+                        <span>{opt.name}</span>
+                        {selectedGuess && right && <CheckCircle2 className="h-4 w-4 text-emerald-600" />}
+                        {selectedGuess && chosen && !right && <XCircle className="h-4 w-4 text-rose-600" />}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {selectedGuess && (
+                  <div className="mt-5 flex justify-end">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (quizIndex + 1 >= quizItems.length) {
+                          setQuizIndex(quizItems.length);
+                        } else {
+                          setQuizIndex((i) => i + 1);
+                          setSelectedGuess(null);
+                        }
+                      }}
+                      className="rounded-xl bg-brand-600 px-5 py-2.5 text-xs font-bold text-white"
+                    >
+                      Keyingi →
+                    </button>
+                  </div>
+                )}
+              </ExamContentGuard>
             </div>
           )}
         </div>

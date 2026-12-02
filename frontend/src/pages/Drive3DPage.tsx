@@ -44,6 +44,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { DriveMiniMap } from "../components/DriveMiniMap";
+import { ExamContentGuard } from "../components/ExamContentGuard";
 import { GarageModal } from "../components/GarageModal";
 import { TouchDriveControls } from "../components/TouchDriveControls";
 import { useAuth } from "../context/AuthContext";
@@ -2393,87 +2394,89 @@ export function Drive3DPage() {
                     YHQ savoli yuklanmoqda...
                   </div>
                 ) : (
-                  <div className="mt-3 space-y-3">
-                    {pausedQuiz.question.image && (
-                      <img
-                        src={pausedQuiz.question.image}
-                        alt="YHQ vaziyat"
-                        className="mx-auto max-h-36 rounded-2xl border border-white/15 object-contain"
-                      />
-                    )}
-                    <p className="text-sm font-bold leading-snug text-white">
-                      {pausedQuiz.question.question}
-                    </p>
-                    <div className="space-y-2">
-                      {pausedQuiz.question.options.map((opt) => {
-                        const res = pausedQuiz.result;
-                        const picked = pausedQuiz.selected === opt.id;
-                        const isRight = res?.correctOption === opt.id;
-                        let btnStyle =
-                          "border-white/15 bg-[#0B1224] text-slate-200 hover:border-[#22D3EE]";
-                        if (res) {
-                          if (isRight) {
-                            btnStyle = "border-emerald-400 bg-emerald-500/25 text-emerald-200";
-                          } else if (picked && !res.isCorrect) {
-                            btnStyle = "border-rose-400 bg-rose-500/25 text-rose-200";
-                          } else {
-                            btnStyle = "border-white/10 bg-[#0B1224]/60 text-slate-400";
+                  <ExamContentGuard label="YHQ 3D Savol himoyalangan" className="mt-3">
+                    <div className="space-y-3">
+                      {pausedQuiz.question.image && (
+                        <img
+                          src={pausedQuiz.question.image}
+                          alt="YHQ vaziyat"
+                          className="mx-auto max-h-36 rounded-2xl border border-white/15 object-contain"
+                        />
+                      )}
+                      <p className="text-sm font-bold leading-snug text-white">
+                        {pausedQuiz.question.question}
+                      </p>
+                      <div className="space-y-2">
+                        {pausedQuiz.question.options.map((opt) => {
+                          const res = pausedQuiz.result;
+                          const picked = pausedQuiz.selected === opt.id;
+                          const isRight = res?.correctOption === opt.id;
+                          let btnStyle =
+                            "border-white/15 bg-[#0B1224] text-slate-200 hover:border-[#22D3EE]";
+                          if (res) {
+                            if (isRight) {
+                              btnStyle = "border-emerald-400 bg-emerald-500/25 text-emerald-200";
+                            } else if (picked && !res.isCorrect) {
+                              btnStyle = "border-rose-400 bg-rose-500/25 text-rose-200";
+                            } else {
+                              btnStyle = "border-white/10 bg-[#0B1224]/60 text-slate-400";
+                            }
                           }
-                        }
-                        return (
-                          <button
-                            key={opt.id}
-                            type="button"
-                            disabled={Boolean(pausedQuiz.result)}
-                            onClick={() => void handleQuizSelect(opt.id)}
-                            className={`flex w-full items-start gap-2.5 rounded-xl border px-3 py-2.5 text-left text-xs font-semibold transition ${btnStyle}`}
-                          >
-                            <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-white/10 font-mono text-[11px] font-black">
-                              {opt.id}
-                            </span>
-                            <span>{opt.text}</span>
-                          </button>
-                        );
-                      })}
-                    </div>
-
-                    {pausedQuiz.result && (
-                      <div className="space-y-3 pt-1">
-                        <div
-                          className={`rounded-2xl border p-3 text-xs leading-relaxed ${
-                            pausedQuiz.result.isCorrect
-                              ? "border-emerald-400/40 bg-emerald-950/60 text-emerald-200"
-                              : "border-rose-400/40 bg-rose-950/60 text-rose-200"
-                          }`}
-                        >
-                          <p className="flex items-center gap-1.5 font-extrabold">
-                            {pausedQuiz.result.isCorrect ? (
-                              <>
-                                <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-                                <span>To‘g‘ri javob! +5 XP va +5 Tanga qo‘shildi.</span>
-                              </>
-                            ) : (
-                              <>
-                                <AlertTriangle className="h-4 w-4 text-rose-400" />
-                                <span>
-                                  Noto‘g‘ri (-10 ball). To‘g‘ri javob: {pausedQuiz.result.correctOption}. 8 soniya 30 km/s ehtiyot cheklovi!
-                                </span>
-                              </>
-                            )}
-                          </p>
-                          <p className="mt-1 text-slate-200">{pausedQuiz.result.explanation}</p>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={handleQuizResume}
-                          className="inline-flex w-full items-center justify-center gap-1.5 rounded-2xl bg-gradient-to-r from-[#2563EB] to-[#22D3EE] py-2.5 text-xs font-extrabold text-slate-950 shadow-lg hover:brightness-105"
-                        >
-                          <Play className="h-3.5 w-3.5" />
-                          <span>Haydashni davom ettirish</span>
-                        </button>
+                          return (
+                            <button
+                              key={opt.id}
+                              type="button"
+                              disabled={Boolean(pausedQuiz.result)}
+                              onClick={() => void handleQuizSelect(opt.id)}
+                              className={`flex w-full items-start gap-2.5 rounded-xl border px-3 py-2.5 text-left text-xs font-semibold transition ${btnStyle}`}
+                            >
+                              <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-white/10 font-mono text-[11px] font-black">
+                                {opt.id}
+                              </span>
+                              <span>{opt.text}</span>
+                            </button>
+                          );
+                        })}
                       </div>
-                    )}
-                  </div>
+
+                      {pausedQuiz.result && (
+                        <div className="space-y-3 pt-1">
+                          <div
+                            className={`rounded-2xl border p-3 text-xs leading-relaxed ${
+                              pausedQuiz.result.isCorrect
+                                ? "border-emerald-400/40 bg-emerald-950/60 text-emerald-200"
+                                : "border-rose-400/40 bg-rose-950/60 text-rose-200"
+                            }`}
+                          >
+                            <p className="flex items-center gap-1.5 font-extrabold">
+                              {pausedQuiz.result.isCorrect ? (
+                                <>
+                                  <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+                                  <span>To‘g‘ri javob! +5 XP va +5 Tanga qo‘shildi.</span>
+                                </>
+                              ) : (
+                                <>
+                                  <AlertTriangle className="h-4 w-4 text-rose-400" />
+                                  <span>
+                                    Noto‘g‘ri (-10 ball). To‘g‘ri javob: {pausedQuiz.result.correctOption}. 8 soniya 30 km/s ehtiyot cheklovi!
+                                  </span>
+                                </>
+                              )}
+                            </p>
+                            <p className="mt-1 text-slate-200">{pausedQuiz.result.explanation}</p>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={handleQuizResume}
+                            className="inline-flex w-full items-center justify-center gap-1.5 rounded-2xl bg-gradient-to-r from-[#2563EB] to-[#22D3EE] py-2.5 text-xs font-extrabold text-slate-950 shadow-lg hover:brightness-105"
+                          >
+                            <Play className="h-3.5 w-3.5" />
+                            <span>Haydashni davom ettirish</span>
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  </ExamContentGuard>
                 )}
               </div>
             </div>

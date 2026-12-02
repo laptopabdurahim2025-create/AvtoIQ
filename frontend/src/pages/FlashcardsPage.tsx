@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Layers, Loader2, RefreshCw, RotateCw } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { CategorySelect } from "../components/CategorySelect";
+import { ExamContentGuard } from "../components/ExamContentGuard";
 import { api } from "../lib/api";
 import type { Category } from "../types/api";
 
@@ -88,52 +89,54 @@ export function FlashcardsPage() {
         </div>
       ) : !current ? null : (
         <div className="space-y-6">
-          <motion.div
-            key={`${current.id}-${flipped}`}
-            initial={{ rotateY: 90, opacity: 0.6 }}
-            animate={{ rotateY: 0, opacity: 1 }}
-            transition={{ duration: 0.25 }}
-            onClick={() => setFlipped((f) => !f)}
-            className="cursor-pointer rounded-3xl border border-slate-200 bg-white p-8 shadow-lg dark:border-slate-800 dark:bg-slate-900"
-          >
-            <div className="flex items-center justify-between text-xs font-semibold text-slate-400">
-              <span className="text-brand-600 dark:text-brand-400">
-                {current.category?.name || "YHQ"}
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <RotateCw className="h-3.5 w-3.5" />
-                {flipped ? "Savolga qaytish" : "Variantlarni ko‘rish"}
-              </span>
-            </div>
-
-            {!flipped ? (
-              <div className="flex min-h-[200px] flex-col items-center justify-center text-center">
-                <span className="mb-3 font-mono text-xs text-slate-400">
-                  #{current.id}
+          <ExamContentGuard label="Flashcard savollari himoyalangan">
+            <motion.div
+              key={`${current.id}-${flipped}`}
+              initial={{ rotateY: 90, opacity: 0.6 }}
+              animate={{ rotateY: 0, opacity: 1 }}
+              transition={{ duration: 0.25 }}
+              onClick={() => setFlipped((f) => !f)}
+              className="cursor-pointer rounded-3xl border border-slate-200 bg-white p-8 shadow-lg dark:border-slate-800 dark:bg-slate-900"
+            >
+              <div className="flex items-center justify-between text-xs font-semibold text-slate-400">
+                <span className="text-brand-600 dark:text-brand-400">
+                  {current.category?.name || "YHQ"}
                 </span>
-                <h2 className="text-xl font-bold leading-snug text-slate-900 sm:text-2xl dark:text-white">
-                  {current.question}
-                </h2>
+                <span className="inline-flex items-center gap-1">
+                  <RotateCw className="h-3.5 w-3.5" />
+                  {flipped ? "Savolga qaytish" : "Variantlarni ko‘rish"}
+                </span>
               </div>
-            ) : (
-              <div className="mt-4 space-y-2.5">
-                <p className="mb-3 text-sm font-bold text-slate-500">
-                  Variantlar:
-                </p>
-                {current.options.map((o) => (
-                  <div
-                    key={o.id}
-                    className="rounded-xl border border-slate-100 bg-slate-50 p-3.5 text-sm font-medium dark:border-slate-800 dark:bg-slate-950"
-                  >
-                    <span className="mr-2 font-mono font-bold text-brand-600">
-                      {o.id}.
-                    </span>
-                    {o.text}
-                  </div>
-                ))}
-              </div>
-            )}
-          </motion.div>
+
+              {!flipped ? (
+                <div className="flex min-h-[200px] flex-col items-center justify-center text-center">
+                  <span className="mb-3 font-mono text-xs text-slate-400">
+                    #{current.id}
+                  </span>
+                  <h2 className="text-xl font-bold leading-snug text-slate-900 sm:text-2xl dark:text-white">
+                    {current.question}
+                  </h2>
+                </div>
+              ) : (
+                <div className="mt-4 space-y-2.5">
+                  <p className="mb-3 text-sm font-bold text-slate-500 dark:text-slate-400">
+                    Variantlar:
+                  </p>
+                  {current.options.map((o) => (
+                    <div
+                      key={o.id}
+                      className="rounded-xl border border-slate-100 bg-slate-50 p-3.5 text-sm font-medium text-slate-900 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100"
+                    >
+                      <span className="mr-2 font-mono font-bold text-brand-600 dark:text-brand-400">
+                        {o.id}.
+                      </span>
+                      {o.text}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </motion.div>
+          </ExamContentGuard>
 
           <div className="flex items-center justify-between">
             <button

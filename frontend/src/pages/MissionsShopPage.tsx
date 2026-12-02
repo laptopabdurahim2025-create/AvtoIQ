@@ -296,7 +296,7 @@ export function MissionsShopPage() {
                       type="button"
                       disabled={busyKey === item.key}
                       onClick={() => void handleEquip(item.key)}
-                      className="w-full rounded-xl border border-brand-500 bg-brand-50 py-2 text-xs font-bold text-brand-700 hover:bg-brand-100"
+                      className="w-full rounded-xl border border-brand-500 bg-brand-50 py-2 text-xs font-bold text-brand-700 hover:bg-brand-100 dark:bg-brand-950/50 dark:text-brand-300 dark:hover:bg-brand-900/60"
                     >
                       Profilga o‘rnatish
                     </button>

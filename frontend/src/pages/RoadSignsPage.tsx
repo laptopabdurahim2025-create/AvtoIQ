@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Award, CheckCircle2, Filter, HelpCircle, Info, RotateCcw, Search, Signpost, XCircle } from "lucide-react";
 import { useEffect, useState } from "react";
+import { ExamContentGuard } from "../components/ExamContentGuard";
 import { RoadSignGraphic } from "../components/RoadSignGraphic";
 import { useLanguage } from "../context/LanguageContext";
 import { api, getApiErrorMessage } from "../lib/api";
@@ -134,79 +135,81 @@ export function RoadSignsPage() {
           animate={{ opacity: 1, y: 0 }}
           className="mx-auto max-w-2xl rounded-3xl border border-slate-200 bg-white p-8 shadow-lg dark:border-slate-800 dark:bg-slate-900"
         >
-          <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
-            <span>
-              Savol {quizIndex + 1} / {quizItems.length}
-            </span>
-            <span className="inline-flex items-center gap-1 text-brand-600 dark:text-brand-400">
-              <Award className="h-4 w-4" />
-              Ball: {quizScore}
-            </span>
-          </div>
-
-          <div className="my-6 flex flex-col items-center">
-            <div className="rounded-3xl border border-slate-100 bg-slate-50 p-6 dark:border-slate-800 dark:bg-slate-950">
-              <RoadSignGraphic
-                code={quizItems[quizIndex].target.code}
-                groupKey={quizItems[quizIndex].target.groupKey}
-                size={112}
-              />
+          <ExamContentGuard label="Yo‘l belgilari testi himoyalangan">
+            <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+              <span>
+                Savol {quizIndex + 1} / {quizItems.length}
+              </span>
+              <span className="inline-flex items-center gap-1 text-brand-600 dark:text-brand-400">
+                <Award className="h-4 w-4" />
+                Ball: {quizScore}
+              </span>
             </div>
-            <h2 className="mt-4 text-center text-lg font-bold text-slate-900 dark:text-white">
-              Ushbu yo‘l belgisining nomi nima?
-            </h2>
-          </div>
 
-          <div className="space-y-3">
-            {quizItems[quizIndex].options.map((opt) => {
-              const isSelected = selectedGuess === opt.id;
-              const isRight = opt.id === quizItems[quizIndex].target.id;
-              let cls =
-                "border-slate-200 bg-slate-50 hover:border-brand-400 dark:border-slate-800 dark:bg-slate-950";
-              if (selectedGuess !== null) {
-                if (isRight)
-                  cls =
-                    "border-emerald-500 bg-emerald-50 text-emerald-900 dark:bg-emerald-950/50 dark:text-emerald-200";
-                else if (isSelected)
-                  cls =
-                    "border-rose-500 bg-rose-50 text-rose-900 dark:bg-rose-950/50 dark:text-rose-200";
-              }
-              return (
+            <div className="my-6 flex flex-col items-center">
+              <div className="rounded-3xl border border-slate-100 bg-slate-50 p-6 dark:border-slate-800 dark:bg-slate-950">
+                <RoadSignGraphic
+                  code={quizItems[quizIndex].target.code}
+                  groupKey={quizItems[quizIndex].target.groupKey}
+                  size={112}
+                />
+              </div>
+              <h2 className="mt-4 text-center text-lg font-bold text-slate-900 dark:text-white">
+                Ushbu yo‘l belgisining nomi nima?
+              </h2>
+            </div>
+
+            <div className="space-y-3">
+              {quizItems[quizIndex].options.map((opt) => {
+                const isSelected = selectedGuess === opt.id;
+                const isRight = opt.id === quizItems[quizIndex].target.id;
+                let cls =
+                  "border-slate-200 bg-slate-50 text-slate-900 hover:border-brand-400 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100";
+                if (selectedGuess !== null) {
+                  if (isRight)
+                    cls =
+                      "border-emerald-500 bg-emerald-50 text-emerald-900 dark:bg-emerald-950/50 dark:text-emerald-200";
+                  else if (isSelected)
+                    cls =
+                      "border-rose-500 bg-rose-50 text-rose-900 dark:bg-rose-950/50 dark:text-rose-200";
+                }
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    disabled={selectedGuess !== null}
+                    onClick={() => handleGuess(opt.id)}
+                    className={`flex w-full items-center justify-between rounded-2xl border p-4 text-left text-sm font-semibold transition ${cls}`}
+                  >
+                    <span>
+                      {opt.code} — {opt.name}
+                    </span>
+                    {selectedGuess !== null && isRight && (
+                      <CheckCircle2 className="h-5 w-5 text-emerald-600" />
+                    )}
+                    {selectedGuess !== null && isSelected && !isRight && (
+                      <XCircle className="h-5 w-5 text-rose-600" />
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+
+            {selectedGuess !== null && (
+              <div className="mt-6 flex items-center justify-between gap-4 border-t border-slate-100 pt-5 dark:border-slate-800">
+                <p className="text-xs text-slate-600 dark:text-slate-400">
+                  {quizItems[quizIndex].target.description}
+                </p>
                 <button
-                  key={opt.id}
                   type="button"
-                  disabled={selectedGuess !== null}
-                  onClick={() => handleGuess(opt.id)}
-                  className={`flex w-full items-center justify-between rounded-2xl border p-4 text-left text-sm font-semibold transition ${cls}`}
+                  onClick={nextQuizQuestion}
+                  className="shrink-0 rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-700"
                 >
-                  <span>
-                    {opt.code} — {opt.name}
-                  </span>
-                  {selectedGuess !== null && isRight && (
-                    <CheckCircle2 className="h-5 w-5 text-emerald-600" />
-                  )}
-                  {selectedGuess !== null && isSelected && !isRight && (
-                    <XCircle className="h-5 w-5 text-rose-600" />
-                  )}
+                  {quizIndex < quizItems.length - 1 ? "Keyingi" : "Tugatish"}
                 </button>
-              );
-            })}
-          </div>
-
-          {selectedGuess !== null && (
-            <div className="mt-6 flex items-center justify-between gap-4 border-t border-slate-100 pt-5 dark:border-slate-800">
-              <p className="text-xs text-slate-600 dark:text-slate-400">
-                {quizItems[quizIndex].target.description}
-              </p>
-              <button
-                type="button"
-                onClick={nextQuizQuestion}
-                className="shrink-0 rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-700"
-              >
-                {quizIndex < quizItems.length - 1 ? "Keyingi" : "Tugatish"}
-              </button>
-            </div>
-          )}
+              </div>
+            )}
+          </ExamContentGuard>
 
           <div className="mt-4 text-center">
             <button

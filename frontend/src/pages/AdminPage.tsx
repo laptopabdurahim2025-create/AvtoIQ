@@ -1135,7 +1135,7 @@ export function AdminPage() {
                           className="flex items-start justify-between gap-2 rounded-xl border border-slate-100 p-3 text-xs dark:border-slate-800"
                         >
                           <p className="line-clamp-2">{hq.question}</p>
-                          <span className="shrink-0 rounded bg-rose-100 px-2 py-0.5 font-bold text-rose-700">
+                          <span className="shrink-0 rounded bg-rose-100 px-2 py-0.5 font-bold text-rose-700 dark:bg-rose-950/60 dark:text-rose-300">
                             {hq.wrongCount}
                           </span>
                         </div>
@@ -1284,7 +1284,7 @@ export function AdminPage() {
                             <button
                               type="button"
                               onClick={() => void handleOrderAction(o.id, "reject")}
-                              className="inline-flex items-center gap-1 rounded-xl bg-rose-50 px-3 py-1.5 font-semibold text-rose-700 hover:bg-rose-100"
+                              className="inline-flex items-center gap-1 rounded-xl bg-rose-50 px-3 py-1.5 font-semibold text-rose-700 hover:bg-rose-100 dark:bg-rose-950/50 dark:text-rose-300 dark:hover:bg-rose-900/50"
                             >
                               <XCircle className="h-3.5 w-3.5" />
                               Rad etish
@@ -1294,8 +1294,8 @@ export function AdminPage() {
                           <span
                             className={`rounded-lg px-2.5 py-1 font-bold ${
                               o.status === "PAID"
-                                ? "bg-emerald-100 text-emerald-700"
-                                : "bg-rose-100 text-rose-700"
+                                ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300"
+                                : "bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300"
                             }`}
                           >
                             {o.status}
@@ -1651,10 +1651,10 @@ export function AdminPage() {
                         <span
                           className={`rounded-lg px-2.5 py-1 text-[11px] font-bold ${
                             t.status === "RESOLVED"
-                              ? "bg-emerald-100 text-emerald-700"
+                              ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300"
                               : t.status === "IN_PROGRESS"
-                              ? "bg-sky-100 text-sky-700"
-                              : "bg-amber-100 text-amber-700"
+                              ? "bg-sky-100 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300"
+                              : "bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300"
                           }`}
                         >
                           {t.status === "RESOLVED"
@@ -1687,7 +1687,7 @@ export function AdminPage() {
                             type="button"
                             disabled={savingReplyId === t.id}
                             onClick={() => void handleReplySupport(t.id, "IN_PROGRESS")}
-                            className="rounded-xl border border-sky-200 bg-sky-50 px-3 py-2 text-xs font-semibold text-sky-700 hover:bg-sky-100"
+                            className="rounded-xl border border-sky-200 bg-sky-50 px-3 py-2 text-xs font-semibold text-sky-700 hover:bg-sky-100 dark:border-sky-800 dark:bg-sky-950/50 dark:text-sky-300 dark:hover:bg-sky-900/50"
                           >
                             Jarayonda
                           </button>
@@ -1726,7 +1726,7 @@ export function AdminPage() {
                   <button
                     type="button"
                     onClick={() => void handleExportQuestionsJson()}
-                    className="inline-flex items-center gap-2 rounded-xl border border-brand-200 bg-brand-50 px-4 py-2 text-xs font-bold text-brand-700 hover:bg-brand-100"
+                    className="inline-flex items-center gap-2 rounded-xl border border-brand-200 bg-brand-50 px-4 py-2 text-xs font-bold text-brand-700 hover:bg-brand-100 dark:border-brand-800 dark:bg-brand-950/50 dark:text-brand-300 dark:hover:bg-brand-900/50"
                   >
                     <Download className="h-4 w-4" />
                     Savollarni JSON eksport qilish
@@ -1886,7 +1886,7 @@ export function AdminPage() {
                 <button
                   type="button"
                   onClick={() => setQModalOpen(false)}
-                  className="rounded-lg p-1 text-slate-400 hover:text-slate-700"
+                  className="rounded-lg p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
                 >
                   <X className="h-5 w-5" />
                 </button>
@@ -2021,8 +2021,8 @@ export function AdminPage() {
                     <span
                       className={`rounded-md px-2 py-0.5 text-[10px] font-bold ${
                         selectedUserDetail.authProvider === "TELEGRAM"
-                          ? "bg-sky-100 text-sky-700"
-                          : "bg-rose-100 text-rose-700"
+                          ? "bg-sky-100 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300"
+                          : "bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300"
                       }`}
                     >
                       {selectedUserDetail.authProvider === "TELEGRAM"
@@ -2047,7 +2047,7 @@ export function AdminPage() {
                 <button
                   type="button"
                   onClick={() => setSelectedUserDetail(null)}
-                  className="rounded-lg p-1 text-slate-400 hover:text-slate-700"
+                  className="rounded-lg p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
                 >
                   <X className="h-5 w-5" />
                 </button>
@@ -2110,8 +2110,8 @@ export function AdminPage() {
                           <span
                             className={`rounded px-2 py-0.5 text-[10px] font-bold ${
                               t.passed
-                                ? "bg-emerald-100 text-emerald-700"
-                                : "bg-rose-100 text-rose-700"
+                                ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300"
+                                : "bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300"
                             }`}
                           >
                             {t.passed ? "O‘tdi" : "Yiqildi"}

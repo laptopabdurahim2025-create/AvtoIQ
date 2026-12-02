@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { ExamContentGuard } from "../components/ExamContentGuard";
 import { RoadSignGraphic } from "../components/RoadSignGraphic";
 import { useToast } from "../context/ToastContext";
 import { api, getApiErrorMessage } from "../lib/api";
@@ -260,19 +261,19 @@ export function ArenaPage() {
             </div>
           ) : (
             round && (
-              <div>
+              <ExamContentGuard label="Arena savollari himoyalangan">
                 {/* HUD */}
                 <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-slate-50 p-4 dark:bg-slate-950">
                   <div className="flex items-center gap-4">
-                    <span className="inline-flex items-center gap-1.5 font-mono text-sm font-bold">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-sm font-bold text-slate-900 dark:text-slate-100">
                       <Timer className="h-4 w-4 text-brand-600" />
                       {timeLeft}s
                     </span>
-                    <span className="font-mono text-sm font-bold text-brand-600">
+                    <span className="font-mono text-sm font-bold text-brand-600 dark:text-brand-400">
                       Ball: {score}
                     </span>
                     {combo >= 2 && (
-                      <span className="inline-flex items-center gap-1 rounded-lg bg-amber-100 px-2.5 py-0.5 text-xs font-extrabold text-amber-700">
+                      <span className="inline-flex items-center gap-1 rounded-lg bg-amber-100 px-2.5 py-0.5 text-xs font-extrabold text-amber-700 dark:bg-amber-950/60 dark:text-amber-300">
                         <Flame className="h-3.5 w-3.5" />
                         Combo x{combo >= 6 ? 3 : combo >= 3 ? 2 : 1}
                       </span>
@@ -309,7 +310,7 @@ export function ArenaPage() {
                       const picked = feedbackId === opt.id;
                       const isRight = opt.id === round.target.id;
                       let cls =
-                        "border-slate-200 bg-slate-50/80 hover:border-brand-400 dark:border-slate-800 dark:bg-slate-950";
+                        "border-slate-200 bg-slate-50/80 text-slate-900 hover:border-brand-400 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100";
                       if (feedbackId !== null) {
                         if (isRight) {
                           cls =
@@ -332,7 +333,7 @@ export function ArenaPage() {
                     })}
                   </div>
                 </div>
-              </div>
+              </ExamContentGuard>
             )
           )}
         </div>

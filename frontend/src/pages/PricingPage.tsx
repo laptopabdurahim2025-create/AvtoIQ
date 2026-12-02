@@ -361,7 +361,7 @@ export function PricingPage() {
                         <button
                           type="button"
                           onClick={() => copyText(activeOrder.cardNumber.replace(/\s+/g, ""), "Karta raqami")}
-                          className="rounded-lg p-1.5 text-brand-600 hover:bg-brand-50"
+                          className="rounded-lg p-1.5 text-brand-600 hover:bg-brand-50 dark:text-brand-400 dark:hover:bg-brand-950/50"
                         >
                           <Copy className="h-4 w-4" />
                         </button>
@@ -371,13 +371,13 @@ export function PricingPage() {
                     <div className="rounded-xl bg-white p-4 dark:bg-slate-900">
                       <p className="text-xs text-slate-500">Aynan shu summani o‘tkazing (avto-tanish uchun):</p>
                       <div className="mt-1 flex items-center justify-between">
-                        <span className="font-mono text-base font-extrabold text-brand-600">
+                        <span className="font-mono text-base font-extrabold text-brand-600 dark:text-brand-400">
                           {activeOrder.uniqueAmount.toLocaleString("ru-RU")} so‘m
                         </span>
                         <button
                           type="button"
                           onClick={() => copyText(String(activeOrder.uniqueAmount), "Aniq summa")}
-                          className="rounded-lg p-1.5 text-brand-600 hover:bg-brand-50"
+                          className="rounded-lg p-1.5 text-brand-600 hover:bg-brand-50 dark:text-brand-400 dark:hover:bg-brand-950/50"
                         >
                           <Copy className="h-4 w-4" />
                         </button>

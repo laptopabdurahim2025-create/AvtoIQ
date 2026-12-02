@@ -185,7 +185,8 @@ function applyToDOM(state: UISettingsState) {
   const font = FONT_MAP[state.fontFamily] || FONT_MAP.jakarta;
   root.style.setProperty("--font-body", font.body);
   root.style.setProperty("--font-display", font.display);
-  root.setAttribute("data-ui-style", state.cardStyle);
+    root.setAttribute("data-ui-style", state.cardStyle);
+  root.setAttribute("data-accent", state.accent);
   root.setAttribute("data-card-radius", state.cardRadius);
 }
 

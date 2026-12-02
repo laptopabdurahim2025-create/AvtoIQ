@@ -246,10 +246,10 @@ export function SupportPage() {
                       <span
                         className={`rounded-md px-2 py-0.5 text-[10px] font-bold ${
                           tk.status === "RESOLVED"
-                            ? "bg-emerald-100 text-emerald-700"
+                            ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300"
                             : tk.status === "IN_PROGRESS"
-                            ? "bg-sky-100 text-sky-700"
-                            : "bg-amber-100 text-amber-700"
+                            ? "bg-sky-100 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300"
+                            : "bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300"
                         }`}
                       >
                         {tk.status === "RESOLVED"

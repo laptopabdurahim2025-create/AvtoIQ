@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import { ExamContentGuard } from "../components/ExamContentGuard";
 import { QuestionComments } from "../components/QuestionComments";
 import { RoadSignGraphic } from "../components/RoadSignGraphic";
 import { useAuth } from "../context/AuthContext";
@@ -398,7 +399,7 @@ export function TestRunnerPage() {
                 ? "Nazariy imtihon (A1 toifa)"
                 : "Mashq testi"}
               {session.strictMode && (
-                <span className="ml-2 rounded-md bg-rose-100 px-2 py-0.5 text-[10px] font-bold text-rose-700">
+                <span className="ml-2 rounded-md bg-rose-100 px-2 py-0.5 text-[10px] font-bold text-rose-700 dark:bg-rose-950/60 dark:text-rose-300">
                   QAT’IY
                 </span>
               )}
@@ -521,134 +522,136 @@ export function TestRunnerPage() {
               </div>
             </div>
 
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
-              <h2 className="flex-1 text-lg font-bold leading-snug text-slate-900 sm:text-xl dark:text-white">
-                {currentIndex + 1}. {currentQ.question}
-              </h2>
-              {detectedSign && (
-                <div className="shrink-0 self-center rounded-2xl border border-slate-100 bg-slate-50 p-2.5 dark:border-slate-800 dark:bg-slate-950">
-                  <RoadSignGraphic
-                    code={detectedSign.code}
-                    groupKey={detectedSign.groupKey}
-                    size={72}
+            <ExamContentGuard label="Savol va javoblar himoyalangan">
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
+                <h2 className="flex-1 text-lg font-bold leading-snug text-slate-900 sm:text-xl dark:text-white">
+                  {currentIndex + 1}. {currentQ.question}
+                </h2>
+                {detectedSign && (
+                  <div className="shrink-0 self-center rounded-2xl border border-slate-100 bg-slate-50 p-2.5 dark:border-slate-800 dark:bg-slate-950">
+                    <RoadSignGraphic
+                      code={detectedSign.code}
+                      groupKey={detectedSign.groupKey}
+                      size={72}
+                    />
+                  </div>
+                )}
+              </div>
+
+              {currentQ.image && (
+                <div className="mt-4 overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800">
+                  <img
+                    src={currentQ.image}
+                    alt="Savol rasmi"
+                    className="max-h-64 w-full bg-slate-50 object-contain dark:bg-slate-950"
                   />
                 </div>
               )}
-            </div>
 
-            {currentQ.image && (
-              <div className="mt-4 overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800">
-                <img
-                  src={currentQ.image}
-                  alt="Savol rasmi"
-                  className="max-h-64 w-full bg-slate-50 object-contain dark:bg-slate-950"
-                />
-              </div>
-            )}
-
-            {/* Personal Question Note Box */}
-            {noteOpen && user && (
-              <div className="mt-4 rounded-2xl border border-brand-200 bg-brand-50/40 p-3.5 dark:border-brand-900/50 dark:bg-brand-950/20">
-                <textarea
-                  rows={2}
-                  value={noteText}
-                  onChange={(e) => setNoteText(e.target.value)}
-                  placeholder="O‘zingiz uchun qisqa eslatma yozing..."
-                  className="w-full rounded-xl border border-slate-200 bg-white p-2.5 text-xs outline-none focus:border-brand-500 dark:border-slate-700 dark:bg-slate-900"
-                />
-                <div className="mt-2 flex justify-end">
-                  <button
-                    type="button"
-                    disabled={savingNote}
-                    onClick={() => void handleSaveNote()}
-                    className="inline-flex items-center gap-1 rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-700"
-                  >
-                    <Save className="h-3.5 w-3.5" />
-                    Saqlash
-                  </button>
-                </div>
-              </div>
-            )}
-
-            <div className="mt-6 space-y-3">
-              {currentQ.options.map((opt, oIdx) => {
-                const isSelected = currentQ.selectedAnswer === opt.id;
-                const hasFeedback =
-                  !isExam && currentQ.correctOption !== undefined;
-                const isCorrectOpt =
-                  hasFeedback && currentQ.correctOption === opt.id;
-                const isWrongSelected =
-                  hasFeedback && isSelected && !currentQ.isCorrect;
-
-                let btnStyle =
-                  "border-slate-200 bg-slate-50/70 hover:border-brand-400 hover:bg-brand-50/40 dark:border-slate-800 dark:bg-slate-950/50 dark:hover:border-brand-700";
-
-                if (isCorrectOpt) {
-                  btnStyle =
-                    "border-emerald-500 bg-emerald-50 text-emerald-950 dark:border-emerald-600 dark:bg-emerald-950/50 dark:text-emerald-100";
-                } else if (isWrongSelected) {
-                  btnStyle =
-                    "border-rose-500 bg-rose-50 text-rose-950 dark:border-rose-600 dark:bg-rose-950/50 dark:text-rose-100";
-                } else if (isSelected) {
-                  btnStyle =
-                    "border-brand-600 bg-brand-50 text-brand-950 ring-2 ring-brand-500/20 dark:border-brand-500 dark:bg-brand-950/60 dark:text-white";
-                }
-
-                return (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    disabled={submittingAnswer}
-                    onClick={() => void handleSelectOption(opt.id)}
-                    className={`flex w-full items-center gap-3.5 rounded-2xl border p-4 text-left transition ${btnStyle}`}
-                  >
-                    <span
-                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl font-mono text-sm font-bold ${
-                        isSelected
-                          ? "bg-brand-600 text-white"
-                          : "bg-white text-slate-700 shadow-sm dark:bg-slate-800 dark:text-slate-200"
-                      }`}
+              {/* Personal Question Note Box */}
+              {noteOpen && user && (
+                <div className="mt-4 rounded-2xl border border-brand-200 bg-brand-50/40 p-3.5 dark:border-brand-900/50 dark:bg-brand-950/20">
+                  <textarea
+                    rows={2}
+                    value={noteText}
+                    onChange={(e) => setNoteText(e.target.value)}
+                    placeholder="O‘zingiz uchun qisqa eslatma yozing..."
+                    className="w-full rounded-xl border border-slate-200 bg-white p-2.5 text-xs text-slate-900 outline-none focus:border-brand-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+                  />
+                  <div className="mt-2 flex justify-end">
+                    <button
+                      type="button"
+                      disabled={savingNote}
+                      onClick={() => void handleSaveNote()}
+                      className="inline-flex items-center gap-1 rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-700"
                     >
-                      {opt.id}
-                    </span>
-                    <span className="flex-1 text-sm font-medium leading-relaxed sm:text-base">
-                      {opt.text}
-                    </span>
-                    <span className="hidden rounded-md bg-slate-200/70 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-slate-500 sm:inline dark:bg-slate-800 dark:text-slate-400">
-                      {oIdx + 1}
-                    </span>
-                    {isCorrectOpt && (
-                      <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-600" />
-                    )}
-                    {isWrongSelected && (
-                      <XCircle className="h-5 w-5 shrink-0 text-rose-600" />
-                    )}
-                  </button>
-                );
-              })}
-            </div>
+                      <Save className="h-3.5 w-3.5" />
+                      Saqlash
+                    </button>
+                  </div>
+                </div>
+              )}
 
-            {!isExam && currentQ.explanation && (
-              <>
-                <motion.div
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className={`mt-6 rounded-2xl border p-4 text-sm ${
-                    currentQ.isCorrect
-                      ? "border-emerald-200 bg-emerald-50/70 text-emerald-900 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-200"
-                      : "border-amber-200 bg-amber-50/70 text-amber-900 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-200"
-                  }`}
-                >
-                  <p className="font-bold">
-                    {currentQ.isCorrect
-                      ? "To‘g‘ri javob!"
-                      : `Noto‘g‘ri. To‘g‘ri javob: ${currentQ.correctOption}`}
-                  </p>
-                  <p className="mt-1 leading-relaxed">{currentQ.explanation}</p>
-                </motion.div>
-                <QuestionComments questionId={currentQ.id} />
-              </>
-            )}
+              <div className="mt-6 space-y-3">
+                {currentQ.options.map((opt, oIdx) => {
+                  const isSelected = currentQ.selectedAnswer === opt.id;
+                  const hasFeedback =
+                    !isExam && currentQ.correctOption !== undefined;
+                  const isCorrectOpt =
+                    hasFeedback && currentQ.correctOption === opt.id;
+                  const isWrongSelected =
+                    hasFeedback && isSelected && !currentQ.isCorrect;
+
+                  let btnStyle =
+                    "border-slate-200 bg-slate-50/70 text-slate-900 hover:border-brand-400 hover:bg-brand-50/40 dark:border-slate-800 dark:bg-slate-950/50 dark:text-slate-100 dark:hover:border-brand-700";
+
+                  if (isCorrectOpt) {
+                    btnStyle =
+                      "border-emerald-500 bg-emerald-50 text-emerald-950 dark:border-emerald-600 dark:bg-emerald-950/50 dark:text-emerald-100";
+                  } else if (isWrongSelected) {
+                    btnStyle =
+                      "border-rose-500 bg-rose-50 text-rose-950 dark:border-rose-600 dark:bg-rose-950/50 dark:text-rose-100";
+                  } else if (isSelected) {
+                    btnStyle =
+                      "border-brand-600 bg-brand-50 text-brand-950 ring-2 ring-brand-500/20 dark:border-brand-500 dark:bg-brand-950/60 dark:text-white";
+                  }
+
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      disabled={submittingAnswer}
+                      onClick={() => void handleSelectOption(opt.id)}
+                      className={`flex w-full items-center gap-3.5 rounded-2xl border p-4 text-left transition ${btnStyle}`}
+                    >
+                      <span
+                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl font-mono text-sm font-bold ${
+                          isSelected
+                            ? "bg-brand-600 text-white"
+                            : "bg-white text-slate-700 shadow-sm dark:bg-slate-800 dark:text-slate-200"
+                        }`}
+                      >
+                        {opt.id}
+                      </span>
+                      <span className="flex-1 text-sm font-medium leading-relaxed sm:text-base">
+                        {opt.text}
+                      </span>
+                      <span className="hidden rounded-md bg-slate-200/70 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-slate-500 sm:inline dark:bg-slate-800 dark:text-slate-400">
+                        {oIdx + 1}
+                      </span>
+                      {isCorrectOpt && (
+                        <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-600" />
+                      )}
+                      {isWrongSelected && (
+                        <XCircle className="h-5 w-5 shrink-0 text-rose-600" />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {!isExam && currentQ.explanation && (
+                <>
+                  <motion.div
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className={`mt-6 rounded-2xl border p-4 text-sm ${
+                      currentQ.isCorrect
+                        ? "border-emerald-200 bg-emerald-50/70 text-emerald-900 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-200"
+                        : "border-amber-200 bg-amber-50/70 text-amber-900 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-200"
+                    }`}
+                  >
+                    <p className="font-bold">
+                      {currentQ.isCorrect
+                        ? "To‘g‘ri javob!"
+                        : `Noto‘g‘ri. To‘g‘ri javob: ${currentQ.correctOption}`}
+                    </p>
+                    <p className="mt-1 leading-relaxed">{currentQ.explanation}</p>
+                  </motion.div>
+                  <QuestionComments questionId={currentQ.id} />
+                </>
+              )}
+            </ExamContentGuard>
 
             {/* Desktop Prev / Next Navigation */}
             <div className="mt-8 hidden items-center justify-between gap-3 border-t border-slate-100 pt-5 sm:flex dark:border-slate-800">

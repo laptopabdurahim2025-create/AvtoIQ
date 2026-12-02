@@ -182,9 +182,9 @@ RewriteRule ^ /index.html [L]
 HTEOF
 
 echo "=== [6/6] Backendni ishga tushirish va tekshirish ==="
-PIDS="$(ps aux | grep "$APP_DIR/backend/dist/server.js" | grep -v grep | awk '{print $2}' || true)"
+PIDS="$(ps aux | awk '/avtoiq\/backend\/dist\/server\.js/ && !/awk/ {print $2}' || true)"
 if [ -n "$PIDS" ]; then
-  kill $PIDS 2>/dev/null || true
+  kill -9 $PIDS 2>/dev/null || true
   sleep 0.5
 fi
 

@@ -22,6 +22,23 @@
   html {
     scroll-behavior: smooth;
     font-family: var(--font-body, "Inter"), system-ui, sans-serif;
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  html.dark select {
+    color-scheme: dark;
+    color: #f1f5f9;
+  }
+  html.dark select option,
+  html.dark select optgroup {
+    background-color: #0f172a;
+    color: #f1f5f9;
+  }
+  html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]),
+  html.dark textarea {
+    color: #f1f5f9;
   }
   h1, h2, h3, h4 {
     font-family: var(--font-display, "Plus Jakarta Sans"), var(--font-body, "Inter"), system-ui, sans-serif;
@@ -84,7 +101,7 @@ html[data-ui-style="glass"]:not(.dark) .app-shell footer {
   backdrop-filter: blur(18px) saturate(160%) !important;
   -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
 }
-html[data-ui-style="glass"]:not(.dark) .app-shell main :is(.glass-card, .rounded-3xl, .rounded-2xl.bg-white, .rounded-2xl.bg-slate-50\/70):not(button):not([class*="bg-brand-6"]):not([class*="bg-brand-7"]):not([class*="bg-emerald-6"]):not([class*="bg-amber-5"]):not([class*="bg-amber-6"]):not([class*="bg-rose-6"]):not([class*="bg-slate-9"]) {
+html[data-ui-style="glass"]:not(.dark) .app-shell main :is(.glass-card, .rounded-3xl, .rounded-2xl.bg-white, .rounded-2xl.bg-slate-50\/70):not(button):not([class*="bg-gradient"]):not([class*="from-"]):not([class*="bg-brand-6"]):not([class*="bg-brand-7"]):not([class*="bg-emerald-6"]):not([class*="bg-amber-5"]):not([class*="bg-amber-6"]):not([class*="bg-rose-6"]):not([class~="bg-slate-900"]):not([class~="bg-slate-950"]):not([class*="bg-[#"]) {
   background-color: rgba(255, 255, 255, 0.78) !important;
   backdrop-filter: blur(18px) saturate(165%) !important;
   -webkit-backdrop-filter: blur(18px) saturate(165%) !important;
@@ -114,7 +131,7 @@ html[data-ui-style="glass"].dark .app-shell footer {
   background-color: rgba(15, 23, 42, 0.72) !important;
   backdrop-filter: blur(18px) saturate(150%) !important;
 }
-html[data-ui-style="glass"].dark .app-shell main :is(.glass-card, .rounded-3xl, .rounded-2xl.bg-white, .rounded-2xl.dark\:bg-slate-900):not(button):not([class*="bg-brand-6"]):not([class*="bg-emerald-6"]):not([class*="bg-amber-6"]):not([class*="bg-rose-6"]) {
+html[data-ui-style="glass"].dark .app-shell main :is(.glass-card, .rounded-3xl, .rounded-2xl.bg-white, .rounded-2xl.dark\:bg-slate-900):not(button):not([class*="bg-gradient"]):not([class*="from-"]):not([class*="bg-emerald-"]):not([class*="bg-amber-"]):not([class*="bg-rose-"]):not([class*="bg-brand-6"]):not([class*="bg-brand-5"]):not([class*="bg-[#"]) {
   background-color: rgba(15, 23, 42, 0.68) !important;
   backdrop-filter: blur(18px) saturate(145%) !important;
   border-color: rgba(255, 255, 255, 0.14) !important;
@@ -127,7 +144,7 @@ html[data-ui-style="neon"]:not(.dark) .app-shell {
   background-image: radial-gradient(rgb(var(--brand-500) / 0.16) 1px, transparent 1px) !important;
   background-size: 24px 24px !important;
 }
-html[data-ui-style="neon"]:not(.dark) .app-shell main :is(.glass-card, .rounded-3xl):not(button):not([class*="bg-slate-9"]) {
+html[data-ui-style="neon"]:not(.dark) .app-shell main :is(.glass-card, .rounded-3xl):not(button):not([class*="bg-gradient"]):not([class*="from-"]):not([class~="bg-slate-900"]):not([class~="bg-slate-950"]):not([class*="bg-[#"]) {
   background-color: rgba(255, 255, 255, 0.96) !important;
   border-color: rgb(var(--brand-500) / 0.42) !important;
   box-shadow: 0 8px 28px -10px rgb(var(--brand-500) / 0.25) !important;
@@ -139,7 +156,7 @@ html[data-ui-style="neon"].dark .app-shell {
     radial-gradient(at 80% 0%, rgb(var(--brand-500) / 0.14) 0px, transparent 45%) !important;
   background-size: 26px 26px, 100% 100% !important;
 }
-html[data-ui-style="neon"].dark .app-shell main :is(.glass-card, .rounded-3xl):not(button) {
+html[data-ui-style="neon"].dark .app-shell main :is(.glass-card, .rounded-3xl):not(button):not([class*="bg-gradient"]):not([class*="from-"]):not([class*="bg-emerald-"]):not([class*="bg-amber-"]):not([class*="bg-rose-"]):not([class*="bg-brand-6"]):not([class*="bg-[#"]) {
   background-color: rgba(9, 13, 28, 0.94) !important;
   border-color: rgb(var(--brand-400) / 0.45) !important;
   box-shadow: 0 0 26px -10px rgb(var(--brand-500) / 0.48), inset 0 1px 0 rgb(var(--brand-400) / 0.18) !important;
@@ -155,7 +172,7 @@ html[data-ui-style="classic"]:not(.dark) .app-shell footer {
   background-color: #fcf9f2 !important;
   border-color: #e4dccd !important;
 }
-html[data-ui-style="classic"]:not(.dark) .app-shell main :is(.glass-card, .rounded-3xl):not(button) {
+html[data-ui-style="classic"]:not(.dark) .app-shell main :is(.glass-card, .rounded-3xl):not(button):not([class*="bg-gradient"]):not([class*="from-"]):not([class~="bg-slate-900"]):not([class~="bg-slate-950"]):not([class*="bg-[#"]) {
   background-color: #fffdf8 !important;
   border-color: #e2dacb !important;
   box-shadow: 0 2px 8px rgba(68, 56, 40, 0.06) !important;
@@ -163,7 +180,7 @@ html[data-ui-style="classic"]:not(.dark) .app-shell main :is(.glass-card, .round
 html[data-ui-style="classic"].dark .app-shell {
   background-color: #141210 !important;
 }
-html[data-ui-style="classic"].dark .app-shell main :is(.glass-card, .rounded-3xl):not(button) {
+html[data-ui-style="classic"].dark .app-shell main :is(.glass-card, .rounded-3xl):not(button):not([class*="bg-gradient"]):not([class*="from-"]):not([class*="bg-emerald-"]):not([class*="bg-amber-"]):not([class*="bg-rose-"]):not([class*="bg-brand-6"]):not([class*="bg-[#"]) {
   background-color: #1e1b18 !important;
   border-color: #363029 !important;
 }
@@ -172,14 +189,14 @@ html[data-ui-style="classic"].dark .app-shell main :is(.glass-card, .rounded-3xl
 html[data-ui-style="nordic"]:not(.dark) .app-shell {
   background-color: #edf3f9 !important;
 }
-html[data-ui-style="nordic"]:not(.dark) .app-shell main :is(.glass-card, .rounded-3xl):not(button) {
+html[data-ui-style="nordic"]:not(.dark) .app-shell main :is(.glass-card, .rounded-3xl):not(button):not([class*="bg-gradient"]):not([class*="from-"]):not([class~="bg-slate-900"]):not([class~="bg-slate-950"]):not([class*="bg-[#"]) {
   background-color: #ffffff !important;
   border-color: #d3e1ef !important;
 }
 html[data-ui-style="nordic"].dark .app-shell {
   background-color: #08121e !important;
 }
-html[data-ui-style="nordic"].dark .app-shell main :is(.glass-card, .rounded-3xl):not(button) {
+html[data-ui-style="nordic"].dark .app-shell main :is(.glass-card, .rounded-3xl):not(button):not([class*="bg-gradient"]):not([class*="from-"]):not([class*="bg-emerald-"]):not([class*="bg-amber-"]):not([class*="bg-rose-"]):not([class*="bg-brand-6"]):not([class*="bg-[#"]) {
   background-color: #0e1c2d !important;
   border-color: #1d324d !important;
 }
@@ -192,14 +209,14 @@ html[data-ui-style="sunset"]:not(.dark) .app-shell header,
 html[data-ui-style="sunset"]:not(.dark) .app-shell footer {
   background-color: #fff9f3 !important;
 }
-html[data-ui-style="sunset"]:not(.dark) .app-shell main :is(.glass-card, .rounded-3xl):not(button) {
+html[data-ui-style="sunset"]:not(.dark) .app-shell main :is(.glass-card, .rounded-3xl):not(button):not([class*="bg-gradient"]):not([class*="from-"]):not([class~="bg-slate-900"]):not([class~="bg-slate-950"]):not([class*="bg-[#"]) {
   background-color: #fffaf5 !important;
   border-color: #f1dcc7 !important;
 }
 html[data-ui-style="sunset"].dark .app-shell {
   background-color: #171014 !important;
 }
-html[data-ui-style="sunset"].dark .app-shell main :is(.glass-card, .rounded-3xl):not(button) {
+html[data-ui-style="sunset"].dark .app-shell main :is(.glass-card, .rounded-3xl):not(button):not([class*="bg-gradient"]):not([class*="from-"]):not([class*="bg-emerald-"]):not([class*="bg-amber-"]):not([class*="bg-rose-"]):not([class*="bg-brand-6"]):not([class*="bg-[#"]) {
   background-color: #21171c !important;
   border-color: #3b2832 !important;
 }
@@ -208,7 +225,7 @@ html[data-ui-style="sunset"].dark .app-shell main :is(.glass-card, .rounded-3xl)
 html[data-ui-style="midnight"]:not(.dark) .app-shell {
   background-color: #edf0f5 !important;
 }
-html[data-ui-style="midnight"]:not(.dark) .app-shell main :is(.glass-card, .rounded-3xl):not(button) {
+html[data-ui-style="midnight"]:not(.dark) .app-shell main :is(.glass-card, .rounded-3xl):not(button):not([class*="bg-gradient"]):not([class*="from-"]):not([class~="bg-slate-900"]):not([class~="bg-slate-950"]):not([class*="bg-[#"]) {
   background-color: #ffffff !important;
   border-color: #cbd5e1 !important;
   box-shadow: 0 6px 20px -8px rgba(15, 23, 42, 0.12) !important;
@@ -222,7 +239,7 @@ html[data-ui-style="midnight"].dark .app-shell footer {
   background-color: #050507 !important;
   border-color: #18181b !important;
 }
-html[data-ui-style="midnight"].dark .app-shell main :is(.glass-card, .rounded-3xl):not(button) {
+html[data-ui-style="midnight"].dark .app-shell main :is(.glass-card, .rounded-3xl):not(button):not([class*="bg-gradient"]):not([class*="from-"]):not([class*="bg-emerald-"]):not([class*="bg-amber-"]):not([class*="bg-rose-"]):not([class*="bg-brand-6"]):not([class*="bg-[#"]) {
   background-color: #0a0a0d !important;
   border-color: #222229 !important;
 }
@@ -231,7 +248,7 @@ html[data-ui-style="midnight"].dark .app-shell main :is(.glass-card, .rounded-3x
 html[data-ui-style="bw"]:not(.dark) .app-shell {
   background-color: #f4f4f5 !important;
 }
-html[data-ui-style="bw"]:not(.dark) .app-shell main :is(.glass-card, .rounded-3xl):not(button) {
+html[data-ui-style="bw"]:not(.dark) .app-shell main :is(.glass-card, .rounded-3xl):not(button):not([class*="bg-gradient"]):not([class*="from-"]):not([class~="bg-slate-900"]):not([class~="bg-slate-950"]):not([class*="bg-[#"]) {
   background-color: #ffffff !important;
   border-color: #d4d4d8 !important;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04) !important;
@@ -239,7 +256,7 @@ html[data-ui-style="bw"]:not(.dark) .app-shell main :is(.glass-card, .rounded-3x
 html[data-ui-style="bw"].dark .app-shell {
   background-color: #09090b !important;
 }
-html[data-ui-style="bw"].dark .app-shell main :is(.glass-card, .rounded-3xl):not(button) {
+html[data-ui-style="bw"].dark .app-shell main :is(.glass-card, .rounded-3xl):not(button):not([class*="bg-gradient"]):not([class*="from-"]):not([class*="bg-emerald-"]):not([class*="bg-amber-"]):not([class*="bg-rose-"]):not([class*="bg-brand-6"]):not([class*="bg-[#"]) {
   background-color: #18181b !important;
   border-color: #27272a !important;
 }
@@ -253,7 +270,7 @@ html[data-ui-style="aurora"]:not(.dark) .app-shell {
     radial-gradient(at 60% 85%, rgba(244, 114, 182, 0.14) 0px, transparent 48%) !important;
   background-attachment: fixed;
 }
-html[data-ui-style="aurora"]:not(.dark) .app-shell main :is(.glass-card, .rounded-3xl):not(button) {
+html[data-ui-style="aurora"]:not(.dark) .app-shell main :is(.glass-card, .rounded-3xl):not(button):not([class*="bg-gradient"]):not([class*="from-"]):not([class~="bg-slate-900"]):not([class~="bg-slate-950"]):not([class*="bg-[#"]) {
   background-color: rgba(255, 255, 255, 0.86) !important;
   backdrop-filter: blur(12px) !important;
   border-color: rgba(196, 181, 253, 0.45) !important;
@@ -265,7 +282,7 @@ html[data-ui-style="aurora"].dark .app-shell {
     radial-gradient(at 85% 25%, rgba(20, 184, 166, 0.18) 0px, transparent 46%) !important;
   background-attachment: fixed;
 }
-html[data-ui-style="aurora"].dark .app-shell main :is(.glass-card, .rounded-3xl):not(button) {
+html[data-ui-style="aurora"].dark .app-shell main :is(.glass-card, .rounded-3xl):not(button):not([class*="bg-gradient"]):not([class*="from-"]):not([class*="bg-emerald-"]):not([class*="bg-amber-"]):not([class*="bg-rose-"]):not([class*="bg-brand-6"]):not([class*="bg-[#"]) {
   background-color: rgba(15, 19, 40, 0.86) !important;
   border-color: rgba(139, 92, 246, 0.3) !important;
 }
@@ -279,14 +296,14 @@ html[data-ui-style="coffee"]:not(.dark) .app-shell footer {
   background-color: #fdf8f1 !important;
   border-color: #e4d6c4 !important;
 }
-html[data-ui-style="coffee"]:not(.dark) .app-shell main :is(.glass-card, .rounded-3xl):not(button) {
+html[data-ui-style="coffee"]:not(.dark) .app-shell main :is(.glass-card, .rounded-3xl):not(button):not([class*="bg-gradient"]):not([class*="from-"]):not([class~="bg-slate-900"]):not([class~="bg-slate-950"]):not([class*="bg-[#"]) {
   background-color: #fffcf7 !important;
   border-color: #e2d3bf !important;
 }
 html[data-ui-style="coffee"].dark .app-shell {
   background-color: #16100c !important;
 }
-html[data-ui-style="coffee"].dark .app-shell main :is(.glass-card, .rounded-3xl):not(button) {
+html[data-ui-style="coffee"].dark .app-shell main :is(.glass-card, .rounded-3xl):not(button):not([class*="bg-gradient"]):not([class*="from-"]):not([class*="bg-emerald-"]):not([class*="bg-amber-"]):not([class*="bg-rose-"]):not([class*="bg-brand-6"]):not([class*="bg-[#"]) {
   background-color: #221913 !important;
   border-color: #3d2e24 !important;
 }
@@ -295,14 +312,14 @@ html[data-ui-style="coffee"].dark .app-shell main :is(.glass-card, .rounded-3xl)
 html[data-ui-style="sagepaper"]:not(.dark) .app-shell {
   background-color: #ebf4ee !important;
 }
-html[data-ui-style="sagepaper"]:not(.dark) .app-shell main :is(.glass-card, .rounded-3xl):not(button) {
+html[data-ui-style="sagepaper"]:not(.dark) .app-shell main :is(.glass-card, .rounded-3xl):not(button):not([class*="bg-gradient"]):not([class*="from-"]):not([class~="bg-slate-900"]):not([class~="bg-slate-950"]):not([class*="bg-[#"]) {
   background-color: #fafdfb !important;
   border-color: #cce1d4 !important;
 }
 html[data-ui-style="sagepaper"].dark .app-shell {
   background-color: #091510 !important;
 }
-html[data-ui-style="sagepaper"].dark .app-shell main :is(.glass-card, .rounded-3xl):not(button) {
+html[data-ui-style="sagepaper"].dark .app-shell main :is(.glass-card, .rounded-3xl):not(button):not([class*="bg-gradient"]):not([class*="from-"]):not([class*="bg-emerald-"]):not([class*="bg-amber-"]):not([class*="bg-rose-"]):not([class*="bg-brand-6"]):not([class*="bg-[#"]) {
   background-color: #10221a !important;
   border-color: #1f3d2f !important;
 }
@@ -312,16 +329,26 @@ html[data-ui-style="oceanic"]:not(.dark) .app-shell {
   background-color: #e8f3fb !important;
   background-image: radial-gradient(at 80% 10%, rgba(14, 165, 233, 0.14) 0px, transparent 50%) !important;
 }
-html[data-ui-style="oceanic"]:not(.dark) .app-shell main :is(.glass-card, .rounded-3xl):not(button) {
+html[data-ui-style="oceanic"]:not(.dark) .app-shell main :is(.glass-card, .rounded-3xl):not(button):not([class*="bg-gradient"]):not([class*="from-"]):not([class~="bg-slate-900"]):not([class~="bg-slate-950"]):not([class*="bg-[#"]) {
   background-color: #f9fcff !important;
   border-color: #cae0f2 !important;
 }
 html[data-ui-style="oceanic"].dark .app-shell {
   background-color: #05121f !important;
 }
-html[data-ui-style="oceanic"].dark .app-shell main :is(.glass-card, .rounded-3xl):not(button) {
+html[data-ui-style="oceanic"].dark .app-shell main :is(.glass-card, .rounded-3xl):not(button):not([class*="bg-gradient"]):not([class*="from-"]):not([class*="bg-emerald-"]):not([class*="bg-amber-"]):not([class*="bg-rose-"]):not([class*="bg-brand-6"]):not([class*="bg-[#"]) {
   background-color: #0b1f33 !important;
   border-color: #173654 !important;
+}
+
+html.dark .app-shell .text-brand-600:not([class*="dark:text-"]):not(.print-only *),
+html.dark .app-shell .text-brand-700:not([class*="dark:text-"]):not(.print-only *) {
+  color: rgb(var(--brand-400));
+}
+html.dark[data-accent="bw"] .app-shell .bg-brand-600,
+html.dark[data-accent="bw"] .app-shell .bg-brand-700 {
+  background-color: #52525b;
+  border: 1px solid rgba(255, 255, 255, 0.24);
 }
 
 /* Card Roundness Overrides */
@@ -352,8 +379,25 @@ html[data-card-radius="medium"] .app-shell main .rounded-2xl {
   background: rgba(100, 116, 139, 0.7);
 }
 
+/* Exam / Quiz Content Protection */
+.exam-protected,
+.exam-protected * {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.exam-protected input,
+.exam-protected textarea,
+.exam-protected select {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  user-select: text;
+}
+
 @media print {
-  header, footer, .no-print {
+  header, footer, .no-print, .exam-protected {
     display: none !important;
   }
   .print-only {

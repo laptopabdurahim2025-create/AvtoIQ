@@ -14,6 +14,7 @@ import {
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { BrakingCalculator } from "../components/BrakingCalculator";
+import { ExamContentGuard } from "../components/ExamContentGuard";
 import { TrafficControllerSim } from "../components/TrafficControllerSim";
 import {
   ACADEMY_CHAPTERS,
@@ -227,57 +228,59 @@ export function RulesPage() {
                 </ul>
 
                 {/* End-of-Chapter Mini Check */}
-                <div className="mt-5 rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/50">
-                  <p className="flex items-center gap-1.5 text-xs font-bold text-brand-700 dark:text-brand-300">
-                    <HelpCircle className="h-3.5 w-3.5" />
-                    Bob nazorat savoli:
-                  </p>
-                  <p className="mt-1 text-xs font-semibold text-slate-800 dark:text-slate-200">
-                    {sec.checkQuestion.question}
-                  </p>
-                  <div className="mt-2.5 flex flex-wrap gap-2">
-                    {sec.checkQuestion.options.map((opt, idx) => {
-                      const chosen = picked === idx;
-                      const correct = idx === sec.checkQuestion.correctIndex;
-                      let cls =
-                        "border-slate-200 bg-white hover:border-brand-400 dark:border-slate-700 dark:bg-slate-900";
-                      if (isQuizDone) {
-                        if (correct)
-                          cls =
-                            "border-emerald-500 bg-emerald-50 text-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-200";
-                        else if (chosen)
-                          cls =
-                            "border-rose-500 bg-rose-50 text-rose-900 dark:bg-rose-950/60 dark:text-rose-200";
-                      }
-                      return (
-                        <button
-                          key={opt}
-                          type="button"
-                          onClick={() =>
-                            setQuizAnswers((prev) => ({ ...prev, [sec.id]: idx }))
-                          }
-                          className={`rounded-xl border px-3 py-1.5 text-left text-xs font-medium transition ${cls}`}
-                        >
-                          {opt}
-                        </button>
-                      );
-                    })}
-                  </div>
-                  {isQuizDone && (
-                    <p
-                      className={`mt-2.5 flex items-center gap-1.5 text-xs font-medium ${
-                        isRight ? "text-emerald-700 dark:text-emerald-300" : "text-rose-700 dark:text-rose-300"
-                      }`}
-                    >
-                      {isRight ? (
-                        <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
-                      ) : (
-                        <XCircle className="h-3.5 w-3.5 shrink-0" />
-                      )}
-                      {sec.checkQuestion.explanation}
+                <ExamContentGuard shieldOnBlur={false} showWatermark={false} className="mt-5">
+                  <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/50">
+                    <p className="flex items-center gap-1.5 text-xs font-bold text-brand-700 dark:text-brand-300">
+                      <HelpCircle className="h-3.5 w-3.5" />
+                      Bob nazorat savoli:
                     </p>
-                  )}
-                </div>
+                    <p className="mt-1 text-xs font-semibold text-slate-800 dark:text-slate-200">
+                      {sec.checkQuestion.question}
+                    </p>
+                    <div className="mt-2.5 flex flex-wrap gap-2">
+                      {sec.checkQuestion.options.map((opt, idx) => {
+                        const chosen = picked === idx;
+                        const correct = idx === sec.checkQuestion.correctIndex;
+                        let cls =
+                          "border-slate-200 bg-white text-slate-800 hover:border-brand-400 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200";
+                        if (isQuizDone) {
+                          if (correct)
+                            cls =
+                              "border-emerald-500 bg-emerald-50 text-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-200";
+                          else if (chosen)
+                            cls =
+                              "border-rose-500 bg-rose-50 text-rose-900 dark:bg-rose-950/60 dark:text-rose-200";
+                        }
+                        return (
+                          <button
+                            key={opt}
+                            type="button"
+                            onClick={() =>
+                              setQuizAnswers((prev) => ({ ...prev, [sec.id]: idx }))
+                            }
+                            className={`rounded-xl border px-3 py-1.5 text-left text-xs font-medium transition ${cls}`}
+                          >
+                            {opt}
+                          </button>
+                        );
+                      })}
+                    </div>
+                    {isQuizDone && (
+                      <p
+                        className={`mt-2.5 flex items-center gap-1.5 text-xs font-medium ${
+                          isRight ? "text-emerald-700 dark:text-emerald-300" : "text-rose-700 dark:text-rose-300"
+                        }`}
+                      >
+                        {isRight ? (
+                          <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
+                        ) : (
+                          <XCircle className="h-3.5 w-3.5 shrink-0" />
+                        )}
+                        {sec.checkQuestion.explanation}
+                      </p>
+                    )}
+                  </div>
+                </ExamContentGuard>
               </section>
             );
           })}
@@ -498,10 +501,10 @@ export function RulesPage() {
                   const chosen = plateGuess === opt;
                   const right = opt === currentPlate.region;
                   let cls =
-                    "border-slate-200 bg-slate-50 hover:border-brand-400 dark:border-slate-800 dark:bg-slate-950";
+                    "border-slate-200 bg-slate-50 text-slate-900 hover:border-brand-400 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100";
                   if (plateGuess) {
-                    if (right) cls = "border-emerald-500 bg-emerald-50 text-emerald-900";
-                    else if (chosen) cls = "border-rose-500 bg-rose-50 text-rose-900";
+                    if (right) cls = "border-emerald-500 bg-emerald-50 text-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-200";
+                    else if (chosen) cls = "border-rose-500 bg-rose-50 text-rose-900 dark:bg-rose-950/60 dark:text-rose-200";
                   }
                   return (
                     <button

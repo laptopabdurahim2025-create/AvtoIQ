@@ -120,12 +120,12 @@ export function CommandPalette() {
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Bo‘limlar yoki 1200 ta savol ichidan qidiring..."
-                  className="flex-1 bg-transparent text-sm outline-none"
+                  className="flex-1 bg-transparent text-sm text-slate-900 outline-none dark:text-slate-100"
                 />
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
-                  className="rounded-lg p-1 text-slate-400 hover:text-slate-700"
+                  className="rounded-lg p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
                 >
                   <X className="h-4 w-4" />
                 </button>

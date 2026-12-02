@@ -139,7 +139,7 @@ export function QuestionComments({ questionId }: { questionId: number }) {
                     {c.user.name}
                   </span>
                   {c.user.equippedTitle && (
-                    <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-800">
+                    <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
                       {c.user.equippedTitle}
                     </span>
                   )}
@@ -156,8 +156,8 @@ export function QuestionComments({ questionId }: { questionId: number }) {
                     onClick={() => void handleLike(c.id)}
                     className={`inline-flex items-center gap-1 rounded-lg px-2 py-0.5 font-bold ${
                       c.likedByMe
-                        ? "bg-brand-100 text-brand-700"
-                        : "text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+                        ? "bg-brand-100 text-brand-700 dark:bg-brand-950/60 dark:text-brand-300"
+                        : "text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800"
                     }`}
                   >
                     <ThumbsUp className="h-3 w-3" />

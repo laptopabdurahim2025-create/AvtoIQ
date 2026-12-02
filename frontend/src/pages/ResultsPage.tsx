@@ -13,6 +13,7 @@ import {
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { ExamCertificate } from "../components/ExamCertificate";
+import { ExamContentGuard } from "../components/ExamContentGuard";
 import { QuestionComments } from "../components/QuestionComments";
 import { useAuth } from "../context/AuthContext";
 import { api, getApiErrorMessage } from "../lib/api";
@@ -231,10 +232,11 @@ export function ResultsPage() {
       </div>
 
       {/* Detailed Breakdown */}
-      <h2 className="mb-4 mt-10 text-xl font-bold text-slate-900 dark:text-white">
+      <h2 className="mb-4 mt-10 text-xl font-bold text-slate-900 dark:text-white no-print">
         Savollar tahlili
       </h2>
-      <div className="space-y-4">
+      <ExamContentGuard label="Savollar tahlili himoyalangan" className="no-print">
+        <div className="space-y-4">
         {result.breakdown.map((item) => (
           <div
             key={item.questionId}
@@ -302,7 +304,8 @@ export function ResultsPage() {
             <QuestionComments questionId={item.questionId} />
           </div>
         ))}
-      </div>
+        </div>
+      </ExamContentGuard>
     </div>
   );
 }

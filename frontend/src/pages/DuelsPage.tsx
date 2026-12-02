@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
+import { ExamContentGuard } from "../components/ExamContentGuard";
 import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
 import { api, getApiErrorMessage } from "../lib/api";
@@ -61,10 +62,10 @@ interface DuelLeaderRow {
 }
 
 function getLeagueName(rating: number) {
-  if (rating >= 1400) return { label: "Master Liga", color: "text-violet-600 bg-violet-50" };
-  if (rating >= 1200) return { label: "Oltin Liga", color: "text-amber-600 bg-amber-50" };
-  if (rating >= 1050) return { label: "Kumush Liga", color: "text-slate-600 bg-slate-100" };
-  return { label: "Bronza Liga", color: "text-orange-700 bg-orange-50" };
+  if (rating >= 1400) return { label: "Master Liga", color: "text-violet-600 bg-violet-50 dark:bg-violet-950/60 dark:text-violet-300" };
+  if (rating >= 1200) return { label: "Oltin Liga", color: "text-amber-600 bg-amber-50 dark:bg-amber-950/60 dark:text-amber-300" };
+  if (rating >= 1050) return { label: "Kumush Liga", color: "text-slate-600 bg-slate-100 dark:bg-slate-800 dark:text-slate-300" };
+  return { label: "Bronza Liga", color: "text-orange-700 bg-orange-50 dark:bg-orange-950/60 dark:text-orange-300" };
 }
 
 export function DuelsPage() {
@@ -368,12 +369,12 @@ export function DuelsPage() {
               <p className="mt-1 text-sm text-slate-500">
                 Do‘stingizga quyidagi xona kodini yoki havolani yuboring:
               </p>
-              <div className="mx-auto mt-4 inline-flex items-center gap-3 rounded-2xl border-2 border-brand-500/40 bg-brand-50 px-6 py-3 font-mono text-2xl font-black text-brand-700 dark:bg-brand-950">
+              <div className="mx-auto mt-4 inline-flex items-center gap-3 rounded-2xl border-2 border-brand-500/40 bg-brand-50 px-6 py-3 font-mono text-2xl font-black text-brand-700 dark:bg-brand-950 dark:text-brand-300">
                 <span>{activeDuel.code}</span>
                 <button
                   type="button"
                   onClick={copyInvite}
-                  className="rounded-lg bg-white p-2 text-slate-700 shadow-sm hover:bg-slate-100"
+                  className="rounded-lg bg-white p-2 text-slate-700 shadow-sm hover:bg-slate-100 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
                   title="Havolani nusxalash"
                 >
                   <Copy className="h-4 w-4" />
@@ -383,64 +384,66 @@ export function DuelsPage() {
           )}
 
           {activeDuel.status === "ACTIVE" && !iFinishedAll && activeDuel.questions[qIndex] && (
-            <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 dark:border-slate-800 dark:bg-slate-900">
-              <div className="mb-4 flex items-center justify-between text-xs font-bold">
-                <span className="rounded-lg bg-brand-50 px-2.5 py-1 text-brand-700 dark:bg-brand-950 dark:text-brand-300">
-                  {activeDuel.questions[qIndex].category.name}
-                </span>
-                <span className="inline-flex items-center gap-1 font-mono text-amber-600">
-                  <Flame className="h-4 w-4" />
-                  Savol {qIndex + 1} / {activeDuel.totalQuestions}
-                </span>
-              </div>
-
-              <h2 className="text-lg font-bold leading-snug text-slate-900 sm:text-xl dark:text-white">
-                {activeDuel.questions[qIndex].question}
-              </h2>
-
-              <div className="mt-5 space-y-2.5">
-                {activeDuel.questions[qIndex].options.map((opt) => {
-                  const isSelected = localFeedback?.selectedAnswer === opt.id;
-                  const isRight = localFeedback?.correctOption === opt.id;
-                  const isWrong = localFeedback && isSelected && !localFeedback.isCorrect;
-                  let cls =
-                    "border-slate-200 bg-slate-50 hover:border-brand-500 dark:border-slate-800 dark:bg-slate-950";
-                  if (localFeedback) {
-                    if (isRight) cls = "border-emerald-500 bg-emerald-50 text-emerald-950";
-                    else if (isWrong) cls = "border-rose-500 bg-rose-50 text-rose-950";
-                  }
-                  return (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      disabled={Boolean(localFeedback)}
-                      onClick={() => void handleAnswer(opt.id)}
-                      className={`flex w-full items-center justify-between gap-3 rounded-2xl border p-4 text-left text-sm font-semibold transition ${cls}`}
-                    >
-                      <div className="flex items-center gap-3">
-                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white font-mono font-bold shadow-sm dark:bg-slate-800">
-                          {opt.id}
-                        </span>
-                        <span>{opt.text}</span>
-                      </div>
-                      {localFeedback && isRight && <CheckCircle2 className="h-5 w-5 text-emerald-600" />}
-                      {localFeedback && isWrong && <XCircle className="h-5 w-5 text-rose-600" />}
-                    </button>
-                  );
-                })}
-              </div>
-
-              {localFeedback && (
-                <div className="mt-4 rounded-2xl bg-slate-50 p-3.5 text-xs dark:bg-slate-950">
-                  <strong className={localFeedback.isCorrect ? "text-emerald-600" : "text-rose-600"}>
-                    {localFeedback.isCorrect ? `To‘g‘ri! +${localFeedback.points} ball` : "Xato javob"}
-                  </strong>
-                  <p className="mt-1 text-slate-600 dark:text-slate-400">
-                    {localFeedback.explanation}
-                  </p>
+            <ExamContentGuard label="Duel savollari himoyalangan">
+              <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 dark:border-slate-800 dark:bg-slate-900">
+                <div className="mb-4 flex items-center justify-between text-xs font-bold">
+                  <span className="rounded-lg bg-brand-50 px-2.5 py-1 text-brand-700 dark:bg-brand-950 dark:text-brand-300">
+                    {activeDuel.questions[qIndex].category.name}
+                  </span>
+                  <span className="inline-flex items-center gap-1 font-mono text-amber-600 dark:text-amber-400">
+                    <Flame className="h-4 w-4" />
+                    Savol {qIndex + 1} / {activeDuel.totalQuestions}
+                  </span>
                 </div>
-              )}
-            </div>
+
+                <h2 className="text-lg font-bold leading-snug text-slate-900 sm:text-xl dark:text-white">
+                  {activeDuel.questions[qIndex].question}
+                </h2>
+
+                <div className="mt-5 space-y-2.5">
+                  {activeDuel.questions[qIndex].options.map((opt) => {
+                    const isSelected = localFeedback?.selectedAnswer === opt.id;
+                    const isRight = localFeedback?.correctOption === opt.id;
+                    const isWrong = localFeedback && isSelected && !localFeedback.isCorrect;
+                    let cls =
+                      "border-slate-200 bg-slate-50 text-slate-900 hover:border-brand-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100";
+                    if (localFeedback) {
+                      if (isRight) cls = "border-emerald-500 bg-emerald-50 text-emerald-950 dark:bg-emerald-950/60 dark:text-emerald-200";
+                      else if (isWrong) cls = "border-rose-500 bg-rose-50 text-rose-950 dark:bg-rose-950/60 dark:text-rose-200";
+                    }
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        disabled={Boolean(localFeedback)}
+                        onClick={() => void handleAnswer(opt.id)}
+                        className={`flex w-full items-center justify-between gap-3 rounded-2xl border p-4 text-left text-sm font-semibold transition ${cls}`}
+                      >
+                        <div className="flex items-center gap-3">
+                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white font-mono font-bold text-slate-700 shadow-sm dark:bg-slate-800 dark:text-slate-200">
+                            {opt.id}
+                          </span>
+                          <span>{opt.text}</span>
+                        </div>
+                        {localFeedback && isRight && <CheckCircle2 className="h-5 w-5 text-emerald-600" />}
+                        {localFeedback && isWrong && <XCircle className="h-5 w-5 text-rose-600" />}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {localFeedback && (
+                  <div className="mt-4 rounded-2xl bg-slate-50 p-3.5 text-xs dark:bg-slate-950">
+                    <strong className={localFeedback.isCorrect ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400"}>
+                      {localFeedback.isCorrect ? `To‘g‘ri! +${localFeedback.points} ball` : "Xato javob"}
+                    </strong>
+                    <p className="mt-1 text-slate-600 dark:text-slate-400">
+                      {localFeedback.explanation}
+                    </p>
+                  </div>
+                )}
+              </div>
+            </ExamContentGuard>
           )}
 
           {activeDuel.status === "ACTIVE" && iFinishedAll && (
