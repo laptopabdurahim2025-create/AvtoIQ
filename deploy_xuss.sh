@@ -35,6 +35,7 @@ if [ ! -f .env ]; then
   JWT_VAL="$("$NODE_BIN" -e 'console.log(require("crypto").randomBytes(32).toString("hex"))')"
   cat > .env <<EOF
 NODE_ENV=production
+HOST=127.0.0.1
 PORT=${API_PORT}
 BACKEND_URL=https://huste.xuss.uz
 FRONTEND_URL=https://huste.xuss.uz
@@ -46,7 +47,7 @@ EXAM_PASS_SCORE=18
 A1_PASS_SCORE=16
 EOF
 else
-  "$NODE_BIN" -e 'const fs=require("fs");let t=fs.readFileSync(".env","utf8");t=/^PORT=/m.test(t)?t.replace(/^PORT=.*/m,"PORT="+process.argv[1]):t+"\nPORT="+process.argv[1]+"\n";fs.writeFileSync(".env",t)' "$API_PORT"
+  "$NODE_BIN" -e 'const fs=require("fs");let t=fs.readFileSync(".env","utf8");t=/^HOST=/m.test(t)?t.replace(/^HOST=.*/m,"HOST=127.0.0.1"):t+"\nHOST=127.0.0.1\n";t=/^PORT=/m.test(t)?t.replace(/^PORT=.*/m,"PORT="+process.argv[1]):t+"\nPORT="+process.argv[1]+"\n";fs.writeFileSync(".env",t)' "$API_PORT"
 fi
 
 NODE_ENV=development npm install --include=dev --no-audit --no-fund
@@ -187,16 +188,18 @@ if [ -n "$PIDS" ]; then
   sleep 0.5
 fi
 
+: > "$LOG_DIR/avtoiq-api.log"
 cd "$APP_DIR/backend"
 if command -v setsid >/dev/null 2>&1; then
   setsid nohup "$NODE_BIN" "$APP_DIR/backend/dist/server.js" >> "$LOG_DIR/avtoiq-api.log" 2>&1 < /dev/null &
 else
   nohup "$NODE_BIN" "$APP_DIR/backend/dist/server.js" >> "$LOG_DIR/avtoiq-api.log" 2>&1 < /dev/null &
 fi
-sleep 2
+sleep 3
 
 echo "--- Local API health ---"
-curl -sS "http://127.0.0.1:${API_PORT}/api/v1/health" && echo ""
+curl -sS "http://127.0.0.1:${API_PORT}/api/v1/health" || tail -n 15 "$LOG_DIR/avtoiq-api.log"
+echo ""
 echo "--- Public HTTPS API stats ---"
 curl -sS "https://huste.xuss.uz/api/v1/stats" | head -c 220 && echo ""
 echo "--- Public Porsche 3D GLB ---"

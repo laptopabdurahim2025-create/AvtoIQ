@@ -11,8 +11,8 @@ async function bootstrap() {
   }
 
   const app = createApp();
-  app.listen(env.port, () => {
-    console.log(`[SERVER] AvtoIQ API http://localhost:${env.port} da ishga tushdi.`);
+  app.listen(env.port, env.host, () => {
+    console.log(`[SERVER] AvtoIQ API http://${env.host}:${env.port} da ishga tushdi.`);
   });
 }
 
