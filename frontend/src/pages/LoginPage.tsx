@@ -54,6 +54,8 @@ export function LoginPage() {
   const telegramBtnRef = useRef<HTMLDivElement>(null);
   const [gsiStatus, setGsiStatus] = useState<"loading" | "ready" | "error">("loading");
   const [reloadKey, setReloadKey] = useState(0);
+  const authHandlersRef = useRef({ loginWithGoogleCredential, navigate, showToast });
+  authHandlersRef.current = { loginWithGoogleCredential, navigate, showToast };
 
   useEffect(() => {
     document.title = "Kirish — AvtoIQ";
@@ -66,11 +68,16 @@ export function LoginPage() {
     if (!googleEnabled || !googleClientId) return;
 
     let cancelled = false;
+    let poll: ReturnType<typeof setInterval> | undefined;
     setGsiStatus("loading");
 
     const renderGoogleButton = () => {
       if (cancelled || !window.google?.accounts?.id || !googleBtnRef.current) {
         return false;
+      }
+      if (poll) {
+        clearInterval(poll);
+        poll = undefined;
       }
       try {
         window.google.accounts.id.initialize({
@@ -78,12 +85,17 @@ export function LoginPage() {
           auto_select: false,
           use_fedcm_for_prompt: true,
           callback: async (response) => {
+            const {
+              loginWithGoogleCredential: doLogin,
+              navigate: goTo,
+              showToast: toast,
+            } = authHandlersRef.current;
             try {
-              await loginWithGoogleCredential(response.credential);
-              showToast("Google orqali muvaffaqiyatli kirdingiz!", "success");
-              navigate("/dashboard", { replace: true });
+              await doLogin(response.credential);
+              toast("Google orqali muvaffaqiyatli kirdingiz!", "success");
+              goTo("/dashboard", { replace: true });
             } catch (err) {
-              showToast(
+              toast(
                 getApiErrorMessage(err, "Google orqali kirishda xatolik."),
                 "error"
               );
@@ -134,31 +146,21 @@ export function LoginPage() {
     scriptEl.addEventListener("error", onError);
 
     let attempts = 0;
-    const poll = setInterval(() => {
+    poll = setInterval(() => {
       attempts += 1;
-      if (renderGoogleButton()) {
-        clearInterval(poll);
-      } else if (attempts >= 30) {
-        clearInterval(poll);
+      if (!renderGoogleButton() && attempts >= 30) {
+        if (poll) clearInterval(poll);
         if (!cancelled) setGsiStatus("error");
       }
     }, 200);
 
     return () => {
       cancelled = true;
-      clearInterval(poll);
+      if (poll) clearInterval(poll);
       scriptEl?.removeEventListener("load", onLoad);
       scriptEl?.removeEventListener("error", onError);
     };
-  }, [
-    googleEnabled,
-    googleClientId,
-    theme,
-    reloadKey,
-    loginWithGoogleCredential,
-    navigate,
-    showToast,
-  ]);
+  }, [googleEnabled, googleClientId, theme, reloadKey]);
 
   // Mount Official Telegram Login Widget when bot is configured
   useEffect(() => {
