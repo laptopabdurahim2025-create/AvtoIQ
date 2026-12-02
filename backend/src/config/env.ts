@@ -1,7 +1,10 @@
 import dotenv from "dotenv";
+import fs from "fs";
 import path from "path";
 
-dotenv.config({ path: path.resolve(process.cwd(), ".env") });
+const cwdEnv = path.resolve(process.cwd(), ".env");
+const pkgEnv = path.resolve(__dirname, "..", "..", ".env");
+dotenv.config({ path: fs.existsSync(cwdEnv) ? cwdEnv : pkgEnv });
 
 export const env = {
   nodeEnv: process.env.NODE_ENV || "development",

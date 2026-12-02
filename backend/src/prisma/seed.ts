@@ -363,7 +363,9 @@ export async function seedDatabase(): Promise<{
   questions: number;
   roadSigns: number;
 }> {
-  const bazaDir = path.resolve(process.cwd(), "..", "Baza");
+  const cwdBaza = path.resolve(process.cwd(), "..", "Baza");
+  const relBaza = path.resolve(__dirname, "..", "..", "..", "Baza");
+  const bazaDir = fs.existsSync(path.join(cwdBaza, "questions.json")) ? cwdBaza : relBaza;
   const categoriesPath = path.join(bazaDir, "categories.json");
   const questionsPath = path.join(bazaDir, "questions.json");
   const answersPath = path.join(bazaDir, "answers.json");

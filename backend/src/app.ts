@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import path from "node:path";
 import cookieParser from "cookie-parser";
 import cors from "cors";
@@ -39,6 +40,7 @@ export function createApp() {
 
   app.use(
     helmet({
+      contentSecurityPolicy: false,
       crossOriginResourcePolicy: { policy: "cross-origin" },
     })
   );
@@ -50,7 +52,10 @@ export function createApp() {
   );
   app.use(express.json({ limit: "1mb" }));
   app.use(cookieParser());
-  app.use(["/uploads", "/api/v1/uploads"], express.static(path.resolve(process.cwd(), "uploads")));
+  app.use(
+    ["/uploads", "/api/v1/uploads"],
+    express.static(path.resolve(__dirname, "..", "uploads"))
+  );
 
   const apiLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
@@ -61,15 +66,27 @@ export function createApp() {
   });
   app.use("/api/v1", apiLimiter);
 
-  app.get("/", (_req, res) => {
-    res.json({
-      service: "AvtoIQ API",
-      status: "ok",
-      health: "/api/v1/health",
-      frontend: env.frontendUrl,
-      message: "API ishlamoqda. Asosiy veb-ilova frontend manzilida ochiladi.",
+  const cwdFrontendDist = path.resolve(process.cwd(), "..", "frontend", "dist");
+  const relFrontendDist = path.resolve(__dirname, "..", "..", "frontend", "dist");
+  const frontendDistDir = fs.existsSync(path.join(cwdFrontendDist, "index.html"))
+    ? cwdFrontendDist
+    : relFrontendDist;
+  const frontendIndex = path.join(frontendDistDir, "index.html");
+  const shouldServeFrontend =
+    (env.nodeEnv === "production" || process.env.SERVE_FRONTEND === "true") &&
+    fs.existsSync(frontendIndex);
+
+  if (!shouldServeFrontend) {
+    app.get("/", (_req, res) => {
+      res.json({
+        service: "AvtoIQ API",
+        status: "ok",
+        health: "/api/v1/health",
+        frontend: env.frontendUrl,
+        message: "API ishlamoqda. Asosiy veb-ilova frontend manzilida ochiladi.",
+      });
     });
-  });
+  }
 
   app.use("/api/v1/health", healthRouter);
   app.use("/api/v1/stats", statsRouter);
@@ -92,9 +109,20 @@ export function createApp() {
   app.use("/api/v1/drive3d", drive3dRouter);
   app.use("/api/v1/admin", adminRouter);
 
-  app.use((_req, res) => {
+  app.use("/api", (_req, res) => {
     res.status(404).json({ error: "API yo‘nalishi topilmadi." });
   });
+
+  if (shouldServeFrontend) {
+    app.use(express.static(frontendDistDir));
+    app.get("*", (_req, res) => {
+      res.sendFile(frontendIndex);
+    });
+  } else {
+    app.use((_req, res) => {
+      res.status(404).json({ error: "API yo‘nalishi topilmadi." });
+    });
+  }
 
   app.use(errorHandler);
 
