@@ -1,0 +1,21 @@
+{
+  "name": "AvtoIQ — Yo‘l Harakati Qoidalari",
+  "short_name": "AvtoIQ",
+  "description": "O‘zbekiston Yo‘l harakati qoidalari nazariy imtihoniga tayyorgarlik, interaktiv ta’lim, 60 bilet, duellar va simulyatorlar.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#101B35",
+  "theme_color": "#2563EB",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/logo-icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml"
+    }
+  ]
+}

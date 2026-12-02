@@ -1,0 +1,362 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand-50: 239 246 255;
+  --brand-100: 219 234 254;
+  --brand-200: 191 219 254;
+  --brand-300: 147 197 253;
+  --brand-400: 56 189 248;
+  --brand-500: 37 99 235;
+  --brand-600: 29 78 216;
+  --brand-700: 30 64 175;
+  --brand-800: 30 58 138;
+  --brand-900: 16 27 53;
+  --brand-950: 9 17 36;
+  --font-body: "Inter";
+  --font-display: "Plus Jakarta Sans";
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body, "Inter"), system-ui, sans-serif;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display, "Plus Jakarta Sans"), var(--font-body, "Inter"), system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply border border-slate-200/80 bg-white/95 shadow-sm dark:border-slate-800/90 dark:bg-[#101B35]/80 dark:backdrop-blur-md;
+  }
+  .font-editorial {
+    font-family: "Instrument Serif", "Playfair Display", Georgia, serif;
+    font-style: italic;
+    letter-spacing: -0.01em;
+  }
+}
+
+@layer utilities {
+  .bg-mesh-light {
+    background-color: #f6f9ff;
+    background-image:
+      radial-gradient(at 12% 8%, rgb(37 99 235 / 0.12) 0px, transparent 48%),
+      radial-gradient(at 88% 12%, rgb(34 211 238 / 0.14) 0px, transparent 44%),
+      radial-gradient(at 52% 92%, rgb(16 185 129 / 0.08) 0px, transparent 50%);
+  }
+  .bg-mesh-dark {
+    background-color: #0b1224;
+    background-image:
+      radial-gradient(at 14% 12%, rgb(37 99 235 / 0.22) 0px, transparent 48%),
+      radial-gradient(at 86% 10%, rgb(34 211 238 / 0.16) 0px, transparent 44%),
+      radial-gradient(at 50% 90%, rgb(16 185 129 / 0.1) 0px, transparent 52%);
+  }
+}
+
+/* Ensure LandingPage .bg-mesh-* lets active custom theme backdrop shine through */
+html:not([data-ui-style="modern"]) .app-shell main .bg-mesh-light,
+html:not([data-ui-style="modern"]) .app-shell main .bg-mesh-dark {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* ============================================================================
+   12 EYE-FRIENDLY UI STYLES (Safe card selectors that preserve colored CTA buttons)
+   ============================================================================ */
+
+/* 1. GLASSMORPHISM: frosted translucent panels + deepened text contrast in Light Mode */
+html[data-ui-style="glass"]:not(.dark) .app-shell {
+  background-color: #e6eff5 !important;
+  background-image:
+    radial-gradient(at 12% 10%, rgb(var(--brand-400) / 0.34) 0px, transparent 46%),
+    radial-gradient(at 88% 16%, rgba(56, 189, 248, 0.28) 0px, transparent 44%),
+    radial-gradient(at 30% 75%, rgba(167, 139, 250, 0.22) 0px, transparent 48%),
+    radial-gradient(at 80% 85%, rgb(var(--brand-500) / 0.20) 0px, transparent 48%) !important;
+  background-attachment: fixed;
+}
+html[data-ui-style="glass"]:not(.dark) .app-shell header,
+html[data-ui-style="glass"]:not(.dark) .app-shell aside,
+html[data-ui-style="glass"]:not(.dark) .app-shell footer {
+  background-color: rgba(255, 255, 255, 0.80) !important;
+  backdrop-filter: blur(18px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+}
+html[data-ui-style="glass"]:not(.dark) .app-shell main :is(.glass-card, .rounded-3xl, .rounded-2xl.bg-white, .rounded-2xl.bg-slate-50\/70):not(button):not([class*="bg-brand-6"]):not([class*="bg-brand-7"]):not([class*="bg-emerald-6"]):not([class*="bg-amber-5"]):not([class*="bg-amber-6"]):not([class*="bg-rose-6"]):not([class*="bg-slate-9"]) {
+  background-color: rgba(255, 255, 255, 0.78) !important;
+  backdrop-filter: blur(18px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(165%) !important;
+  border-color: rgba(255, 255, 255, 0.92) !important;
+  box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+}
+/* Darken muted slate text slightly in light glass so labels stay super legible */
+html[data-ui-style="glass"]:not(.dark) .app-shell main .text-slate-400,
+html[data-ui-style="glass"]:not(.dark) .app-shell main .text-slate-500 {
+  color: #475569 !important;
+}
+html[data-ui-style="glass"]:not(.dark) .app-shell main .text-slate-600 {
+  color: #334155 !important;
+}
+
+html[data-ui-style="glass"].dark .app-shell {
+  background-color: #030917 !important;
+  background-image:
+    radial-gradient(at 12% 14%, rgb(var(--brand-500) / 0.26) 0px, transparent 45%),
+    radial-gradient(at 88% 18%, rgba(56, 189, 248, 0.18) 0px, transparent 42%),
+    radial-gradient(at 45% 88%, rgba(139, 92, 246, 0.16) 0px, transparent 50%) !important;
+  background-attachment: fixed;
+}
+html[data-ui-style="glass"].dark .app-shell header,
+html[data-ui-style="glass"].dark .app-shell aside,
+html[data-ui-style="glass"].dark .app-shell footer {
+  background-color: rgba(15, 23, 42, 0.72) !important;
+  backdrop-filter: blur(18px) saturate(150%) !important;
+}
+html[data-ui-style="glass"].dark .app-shell main :is(.glass-card, .rounded-3xl, .rounded-2xl.bg-white, .rounded-2xl.dark\:bg-slate-900):not(button):not([class*="bg-brand-6"]):not([class*="bg-emerald-6"]):not([class*="bg-amber-6"]):not([class*="bg-rose-6"]) {
+  background-color: rgba(15, 23, 42, 0.68) !important;
+  backdrop-filter: blur(18px) saturate(145%) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.6) !important;
+}
+
+/* 2. SOFT NEON: clean cyber grid & gentle luminous borders */
+html[data-ui-style="neon"]:not(.dark) .app-shell {
+  background-color: #f3f6fb !important;
+  background-image: radial-gradient(rgb(var(--brand-500) / 0.16) 1px, transparent 1px) !important;
+  background-size: 24px 24px !important;
+}
+html[data-ui-style="neon"]:not(.dark) .app-shell main :is(.glass-card, .rounded-3xl):not(button):not([class*="bg-slate-9"]) {
+  background-color: rgba(255, 255, 255, 0.96) !important;
+  border-color: rgb(var(--brand-500) / 0.42) !important;
+  box-shadow: 0 8px 28px -10px rgb(var(--brand-500) / 0.25) !important;
+}
+html[data-ui-style="neon"].dark .app-shell {
+  background-color: #050712 !important;
+  background-image:
+    radial-gradient(rgb(var(--brand-500) / 0.16) 1px, transparent 1px),
+    radial-gradient(at 80% 0%, rgb(var(--brand-500) / 0.14) 0px, transparent 45%) !important;
+  background-size: 26px 26px, 100% 100% !important;
+}
+html[data-ui-style="neon"].dark .app-shell main :is(.glass-card, .rounded-3xl):not(button) {
+  background-color: rgba(9, 13, 28, 0.94) !important;
+  border-color: rgb(var(--brand-400) / 0.45) !important;
+  box-shadow: 0 0 26px -10px rgb(var(--brand-500) / 0.48), inset 0 1px 0 rgb(var(--brand-400) / 0.18) !important;
+}
+
+/* 3. CLASSIC ACADEMIC: warm paper comfort */
+html[data-ui-style="classic"]:not(.dark) .app-shell {
+  background-color: #f4efe6 !important;
+}
+html[data-ui-style="classic"]:not(.dark) .app-shell header,
+html[data-ui-style="classic"]:not(.dark) .app-shell aside,
+html[data-ui-style="classic"]:not(.dark) .app-shell footer {
+  background-color: #fcf9f2 !important;
+  border-color: #e4dccd !important;
+}
+html[data-ui-style="classic"]:not(.dark) .app-shell main :is(.glass-card, .rounded-3xl):not(button) {
+  background-color: #fffdf8 !important;
+  border-color: #e2dacb !important;
+  box-shadow: 0 2px 8px rgba(68, 56, 40, 0.06) !important;
+}
+html[data-ui-style="classic"].dark .app-shell {
+  background-color: #141210 !important;
+}
+html[data-ui-style="classic"].dark .app-shell main :is(.glass-card, .rounded-3xl):not(button) {
+  background-color: #1e1b18 !important;
+  border-color: #363029 !important;
+}
+
+/* 4. NORDIC FROST: cool arctic calm */
+html[data-ui-style="nordic"]:not(.dark) .app-shell {
+  background-color: #edf3f9 !important;
+}
+html[data-ui-style="nordic"]:not(.dark) .app-shell main :is(.glass-card, .rounded-3xl):not(button) {
+  background-color: #ffffff !important;
+  border-color: #d3e1ef !important;
+}
+html[data-ui-style="nordic"].dark .app-shell {
+  background-color: #08121e !important;
+}
+html[data-ui-style="nordic"].dark .app-shell main :is(.glass-card, .rounded-3xl):not(button) {
+  background-color: #0e1c2d !important;
+  border-color: #1d324d !important;
+}
+
+/* 5. SUNSET WARM: cozy low-blue-light cream */
+html[data-ui-style="sunset"]:not(.dark) .app-shell {
+  background-color: #fdf5ec !important;
+}
+html[data-ui-style="sunset"]:not(.dark) .app-shell header,
+html[data-ui-style="sunset"]:not(.dark) .app-shell footer {
+  background-color: #fff9f3 !important;
+}
+html[data-ui-style="sunset"]:not(.dark) .app-shell main :is(.glass-card, .rounded-3xl):not(button) {
+  background-color: #fffaf5 !important;
+  border-color: #f1dcc7 !important;
+}
+html[data-ui-style="sunset"].dark .app-shell {
+  background-color: #171014 !important;
+}
+html[data-ui-style="sunset"].dark .app-shell main :is(.glass-card, .rounded-3xl):not(button) {
+  background-color: #21171c !important;
+  border-color: #3b2832 !important;
+}
+
+/* 6. MIDNIGHT OLED: crisp obsidian light & deep pure black dark */
+html[data-ui-style="midnight"]:not(.dark) .app-shell {
+  background-color: #edf0f5 !important;
+}
+html[data-ui-style="midnight"]:not(.dark) .app-shell main :is(.glass-card, .rounded-3xl):not(button) {
+  background-color: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 6px 20px -8px rgba(15, 23, 42, 0.12) !important;
+}
+html[data-ui-style="midnight"].dark .app-shell {
+  background-color: #000000 !important;
+}
+html[data-ui-style="midnight"].dark .app-shell header,
+html[data-ui-style="midnight"].dark .app-shell aside,
+html[data-ui-style="midnight"].dark .app-shell footer {
+  background-color: #050507 !important;
+  border-color: #18181b !important;
+}
+html[data-ui-style="midnight"].dark .app-shell main :is(.glass-card, .rounded-3xl):not(button) {
+  background-color: #0a0a0d !important;
+  border-color: #222229 !important;
+}
+
+/* 7. BLACK & WHITE: pure high-contrast monochrome (no CSS filter on fixed-ancestor!) */
+html[data-ui-style="bw"]:not(.dark) .app-shell {
+  background-color: #f4f4f5 !important;
+}
+html[data-ui-style="bw"]:not(.dark) .app-shell main :is(.glass-card, .rounded-3xl):not(button) {
+  background-color: #ffffff !important;
+  border-color: #d4d4d8 !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04) !important;
+}
+html[data-ui-style="bw"].dark .app-shell {
+  background-color: #09090b !important;
+}
+html[data-ui-style="bw"].dark .app-shell main :is(.glass-card, .rounded-3xl):not(button) {
+  background-color: #18181b !important;
+  border-color: #27272a !important;
+}
+
+/* 8. AURORA GRADIENT: soft northern-lights pastel / dark glow */
+html[data-ui-style="aurora"]:not(.dark) .app-shell {
+  background-color: #f2f4fc !important;
+  background-image:
+    radial-gradient(at 8% 12%, rgba(167, 139, 250, 0.24) 0px, transparent 48%),
+    radial-gradient(at 92% 20%, rgba(45, 212, 191, 0.22) 0px, transparent 45%),
+    radial-gradient(at 60% 85%, rgba(244, 114, 182, 0.14) 0px, transparent 48%) !important;
+  background-attachment: fixed;
+}
+html[data-ui-style="aurora"]:not(.dark) .app-shell main :is(.glass-card, .rounded-3xl):not(button) {
+  background-color: rgba(255, 255, 255, 0.86) !important;
+  backdrop-filter: blur(12px) !important;
+  border-color: rgba(196, 181, 253, 0.45) !important;
+}
+html[data-ui-style="aurora"].dark .app-shell {
+  background-color: #080a1a !important;
+  background-image:
+    radial-gradient(at 15% 15%, rgba(139, 92, 246, 0.24) 0px, transparent 46%),
+    radial-gradient(at 85% 25%, rgba(20, 184, 166, 0.18) 0px, transparent 46%) !important;
+  background-attachment: fixed;
+}
+html[data-ui-style="aurora"].dark .app-shell main :is(.glass-card, .rounded-3xl):not(button) {
+  background-color: rgba(15, 19, 40, 0.86) !important;
+  border-color: rgba(139, 92, 246, 0.3) !important;
+}
+
+/* 9. COFFEE / WARM LATTE: cozy roast palette for long study sessions */
+html[data-ui-style="coffee"]:not(.dark) .app-shell {
+  background-color: #f6efe6 !important;
+}
+html[data-ui-style="coffee"]:not(.dark) .app-shell header,
+html[data-ui-style="coffee"]:not(.dark) .app-shell footer {
+  background-color: #fdf8f1 !important;
+  border-color: #e4d6c4 !important;
+}
+html[data-ui-style="coffee"]:not(.dark) .app-shell main :is(.glass-card, .rounded-3xl):not(button) {
+  background-color: #fffcf7 !important;
+  border-color: #e2d3bf !important;
+}
+html[data-ui-style="coffee"].dark .app-shell {
+  background-color: #16100c !important;
+}
+html[data-ui-style="coffee"].dark .app-shell main :is(.glass-card, .rounded-3xl):not(button) {
+  background-color: #221913 !important;
+  border-color: #3d2e24 !important;
+}
+
+/* 10. MATCHA MINT (sagepaper): calm botanical green comfort */
+html[data-ui-style="sagepaper"]:not(.dark) .app-shell {
+  background-color: #ebf4ee !important;
+}
+html[data-ui-style="sagepaper"]:not(.dark) .app-shell main :is(.glass-card, .rounded-3xl):not(button) {
+  background-color: #fafdfb !important;
+  border-color: #cce1d4 !important;
+}
+html[data-ui-style="sagepaper"].dark .app-shell {
+  background-color: #091510 !important;
+}
+html[data-ui-style="sagepaper"].dark .app-shell main :is(.glass-card, .rounded-3xl):not(button) {
+  background-color: #10221a !important;
+  border-color: #1f3d2f !important;
+}
+
+/* 11. DEEP OCEAN (oceanic): refreshing marine blue readability */
+html[data-ui-style="oceanic"]:not(.dark) .app-shell {
+  background-color: #e8f3fb !important;
+  background-image: radial-gradient(at 80% 10%, rgba(14, 165, 233, 0.14) 0px, transparent 50%) !important;
+}
+html[data-ui-style="oceanic"]:not(.dark) .app-shell main :is(.glass-card, .rounded-3xl):not(button) {
+  background-color: #f9fcff !important;
+  border-color: #cae0f2 !important;
+}
+html[data-ui-style="oceanic"].dark .app-shell {
+  background-color: #05121f !important;
+}
+html[data-ui-style="oceanic"].dark .app-shell main :is(.glass-card, .rounded-3xl):not(button) {
+  background-color: #0b1f33 !important;
+  border-color: #173654 !important;
+}
+
+/* Card Roundness Overrides */
+html[data-card-radius="sharp"] .app-shell main .rounded-3xl,
+html[data-card-radius="sharp"] .app-shell main .rounded-2xl {
+  border-radius: 0.5rem !important;
+}
+html[data-card-radius="medium"] .app-shell main .rounded-3xl {
+  border-radius: 1rem !important;
+}
+html[data-card-radius="medium"] .app-shell main .rounded-2xl {
+  border-radius: 0.75rem !important;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.45);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.7);
+}
+
+@media print {
+  header, footer, .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+}

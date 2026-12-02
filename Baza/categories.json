@@ -1,0 +1,70 @@
+{
+  "categories": [
+    {
+      "id": 1,
+      "name": "Yo‘l belgilari",
+      "slug": "yol-belgilari",
+      "description": "Ogohlantiruvchi, imtiyoz, taqiqlovchi, buyuruvchi, axborot-ishora, servis va qo‘shimcha axborot belgilari."
+    },
+    {
+      "id": 2,
+      "name": "Svetofor va tartibga soluvchi",
+      "slug": "svetofor-va-tartibga-soluvchi",
+      "description": "Svetofor chiroqlari, qo‘shimcha seksiyalar, reversiv svetoforlar va tartibga soluvchining ishoralari."
+    },
+    {
+      "id": 3,
+      "name": "Chorrahalar",
+      "slug": "chorrahalar",
+      "description": "Tartibga solingan va tartibga solinmagan chorrahalardan o‘tish, imtiyoz va navbatlilik qoidalari."
+    },
+    {
+      "id": 4,
+      "name": "Quvib o‘tish",
+      "slug": "quvib-otish",
+      "description": "Quvib o‘tish shartlari, xavfsizlik talablari va quvib o‘tish taqiqlangan joylar."
+    },
+    {
+      "id": 5,
+      "name": "Tezlik me’yorlari",
+      "slug": "tezlik-meyorlari",
+      "description": "Aholi punktlarida, aholi punktidan tashqarida, maktab hududlarida va turli transport vositalari uchun ruxsat etilgan tezlik."
+    },
+    {
+      "id": 6,
+      "name": "To‘xtash va to‘xtab turish",
+      "slug": "toxtash-va-toxtab-turish",
+      "description": "To‘xtash va to‘xtab turish qoidalari, ruxsat etilgan joylar va taqiqlangan masofalar."
+    },
+    {
+      "id": 7,
+      "name": "Piyodalar",
+      "slug": "piyodalar",
+      "description": "Piyodalar o‘tish joylarida harakatlanish, piyodalarning majburiyatlari va haydovchilarning mas’uliyati."
+    },
+    {
+      "id": 8,
+      "name": "Yo‘l chiziqlari",
+      "slug": "yol-chiziqlari",
+      "description": "Yotiq va tik yo‘l chiziqlari, ularning rangi, ma’nosi va harakatlanish tartibi."
+    },
+    {
+      "id": 9,
+      "name": "Transport vositasining texnik holati",
+      "slug": "transport-vositasining-texnik-holati",
+      "description": "Foydalanishni taqiqlovchi texnik nosozliklar, shinalar, tormoz va yoritish tizimlari."
+    },
+    {
+      "id": 10,
+      "name": "Birinchi yordam",
+      "slug": "birinchi-yordam",
+      "description": "Yo‘l-transport hodisasida jabrlanganlarga shoshilinch birinchi tibbiy yordam ko‘rsatish asoslari."
+    },
+    {
+      "id": 11,
+      "name": "Umumiy yo‘l harakati qoidalari",
+      "slug": "umumiy-yol-harakati-qoidalari",
+      "description": "Haydovchining umumiy majburiyatlari, hujjatlar, xavfsizlik kamarlari, yuk va yo‘lovchi tashish hamda maxsus chiroqlar."
+    }
+  ]
+}

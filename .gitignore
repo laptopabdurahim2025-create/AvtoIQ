@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+*/node_modules/
+
+# Environment
+.env
+*.env
+!.env.example
+
+# Build outputs
+dist/
+build/
+*/dist/
+*/build/
+
+# Database
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+prisma/*.db
+prisma/*.db-journal
+backend/uploads/
+
+# Logs, Temp & OS
+*.log
+*.tsbuildinfo
+npm-debug.log*
+.tmp-*
+.DS_Store
+Thumbs.db

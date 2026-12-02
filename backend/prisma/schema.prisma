@@ -1,0 +1,475 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Local development uses SQLite. For production PostgreSQL, change provider to "postgresql" and update DATABASE_URL.
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id               String                 @id @default(cuid())
+  googleId         String?                @unique
+  telegramId       String?                @unique
+  telegramUsername String?
+  authProvider     String                 @default("GOOGLE") // "GOOGLE" | "TELEGRAM"
+  name             String
+  email            String?                @unique
+  avatar           String?
+  bio              String?
+  city             String?
+  xp               Int                    @default(0)
+  coins            Int                    @default(0)
+  examDate         String?                // YYYY-MM-DD
+  equippedFrame    String?
+  equippedTitle    String?
+  duelRating       Int                    @default(1000)
+  duelsPlayed      Int                    @default(0)
+  duelsWon         Int                    @default(0)
+  role             String                 @default("USER") // "USER" | "INSTRUCTOR" | "ADMIN"
+  targetCategory   String                 @default("B")    // "B" | "A1" | "C"
+  dailyGoal        Int                    @default(20)
+  streakDays       Int                    @default(0)
+  lastActivityDate String?                // YYYY-MM-DD
+  premiumUntil     DateTime?
+  createdAt        DateTime               @default(now())
+  updatedAt        DateTime               @updatedAt
+  lastLoginAt      DateTime               @default(now())
+  tests            Test[]
+  statistics       UserStatistics?
+  wrongAnswers     WrongAnswer[]
+  bookmarks        Bookmark[]
+  questionNotes    QuestionNote[]
+  badges           UserBadge[]
+  paymentOrders    PaymentOrder[]
+  supportTickets   SupportTicket[]
+  reviews          QuestionReview[]
+  comments         QuestionComment[]
+  commentLikes     CommentLike[]
+  notifications    Notification[]
+  inventory        UserInventory[]
+  missions         DailyMissionProgress[]
+  ownedGroups      StudyGroup[]
+  groupMemberships GroupMember[]
+  duels            DuelParticipant[]
+  driveRecords     DriveRecord[]
+}
+
+model Category {
+  id          Int        @id
+  name        String
+  slug        String     @unique
+  description String
+  questions   Question[]
+}
+
+model Question {
+  id              Int            @id
+  categoryId      Int
+  category        Category       @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  question        String
+  optionsJson     String         // JSON array: [{ id: "A"|"B"|"C"|"D", text: string }]
+  correctOption   String         // Server-only: "A" | "B" | "C" | "D"
+  explanation     String         // Server-only until answered in practice or exam finished
+  image           String?
+  sourceReference String?        @default("O‘zbekiston YHQ (VM 172-son qarori)")
+  testQuestions   TestQuestion[]
+  testAnswers     TestAnswer[]
+  wrongAnswers    WrongAnswer[]
+  bookmarks       Bookmark[]
+  questionNotes   QuestionNote[]
+  reviews         QuestionReview[]
+  comments        QuestionComment[]
+}
+
+model RoadSign {
+  id          Int     @id @default(autoincrement())
+  code        String  @unique
+  name        String
+  groupKey    String
+  groupName   String
+  description String
+  usage       String
+  image       String?
+}
+
+model Test {
+  id             String         @id @default(cuid())
+  userId         String?
+  user           User?          @relation(fields: [userId], references: [id], onDelete: SetNull)
+  guestToken     String?        // Allows unauthenticated guest users to securely own their test session
+  type           String         // "EXAM" | "A1_EXAM" | "TICKET" | "CATEGORY" | "RANDOM" | "ALL" | "WRONG_ANSWERS" | "BLITZ" | "MARATHON"
+  ticketNumber   Int?
+  strictMode     Boolean        @default(false)
+  status         String         @default("IN_PROGRESS") // "IN_PROGRESS" | "FINISHED"
+  categoryId     Int?
+  totalQuestions Int
+  passScore      Int?
+  correctAnswers Int            @default(0)
+  wrongAnswers   Int            @default(0)
+  unanswered     Int            @default(0)
+  startedAt      DateTime       @default(now())
+  expiresAt      DateTime?
+  finishedAt     DateTime?
+  duration       Int?           // Seconds spent
+  passed         Boolean?
+  testQuestions  TestQuestion[]
+  testAnswers    TestAnswer[]
+}
+
+model TestQuestion {
+  id         String   @id @default(cuid())
+  testId     String
+  test       Test     @relation(fields: [testId], references: [id], onDelete: Cascade)
+  questionId Int
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  order      Int
+
+  @@unique([testId, questionId])
+  @@index([testId, order])
+}
+
+model TestAnswer {
+  id             String   @id @default(cuid())
+  testId         String
+  test           Test     @relation(fields: [testId], references: [id], onDelete: Cascade)
+  questionId     Int
+  question       Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  selectedAnswer String
+  isCorrect      Boolean
+  answeredAt     DateTime @default(now())
+
+  @@unique([testId, questionId])
+}
+
+model UserStatistics {
+  id             String @id @default(cuid())
+  userId         String @unique
+  user           User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  testsCompleted Int    @default(0)
+  totalCorrect   Int    @default(0)
+  totalWrong     Int    @default(0)
+  averageScore   Float  @default(0)
+  bestScore      Float  @default(0)
+}
+
+model WrongAnswer {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  questionId Int
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  wrongCount Int      @default(1)
+  resolved   Boolean  @default(false)
+  updatedAt  DateTime @updatedAt
+
+  @@unique([userId, questionId])
+}
+
+model Bookmark {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  questionId Int
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+
+  @@unique([userId, questionId])
+}
+
+model QuestionNote {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  questionId Int
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  note       String
+  updatedAt  DateTime @updatedAt
+
+  @@unique([userId, questionId])
+}
+
+model UserBadge {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  badgeKey   String
+  unlockedAt DateTime @default(now())
+
+  @@unique([userId, badgeKey])
+}
+
+model PaymentSettings {
+  id             Int      @id @default(1)
+  cardNumber     String   @default("8600 0000 0000 0000")
+  cardHolder     String   @default("YHQ PLATFORMA")
+  weeklyPrice    Int      @default(9900)
+  monthlyPrice   Int      @default(24900)
+  quarterlyPrice Int      @default(59900)
+  paymeEnabled   Boolean  @default(false)
+  clickEnabled   Boolean  @default(false)
+  updatedAt      DateTime @updatedAt
+}
+
+model PaymentOrder {
+  id              String    @id @default(cuid())
+  userId          String
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  planKey         String    // "WEEKLY" | "MONTHLY" | "QUARTERLY"
+  durationDays    Int
+  baseAmount      Int
+  uniqueAmount    Int
+  provider        String    // "PAYME" | "CLICK" | "P2P_CARD"
+  status          String    @default("PENDING") // "PENDING" | "PAID" | "REJECTED"
+  externalTransId String?   @unique
+  receiptNote     String?
+  createdAt       DateTime  @default(now())
+  paidAt          DateTime?
+}
+
+model SupportTicket {
+  id         String    @id @default(cuid())
+  userId     String?
+  user       User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+  name       String
+  contact    String
+  category   String    @default("UMUMIY") // "SAVOL_XATOSI" | "TEXNIK" | "TAKLIF" | "UMUMIY"
+  subject    String
+  message    String
+  status     String    @default("OPEN") // "OPEN" | "IN_PROGRESS" | "RESOLVED"
+  adminReply String?
+  repliedAt  DateTime?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+}
+
+model QuestionReview {
+  id             String    @id @default(cuid())
+  userId         String
+  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  questionId     Int
+  question       Question  @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  box            Int       @default(1) // Leitner box 1..5
+  easeFactor     Float     @default(2.5)
+  intervalDays   Int       @default(1)
+  repetitions    Int       @default(0)
+  lapses         Int       @default(0)
+  nextReviewAt   DateTime  @default(now())
+  lastReviewedAt DateTime  @default(now())
+
+  @@unique([userId, questionId])
+  @@index([userId, nextReviewAt])
+}
+
+model QuestionComment {
+  id         String        @id @default(cuid())
+  userId     String
+  user       User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  questionId Int
+  question   Question      @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  content    String
+  isPinned   Boolean       @default(false)
+  isVerified Boolean       @default(false)
+  likesCount Int           @default(0)
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+  likes      CommentLike[]
+
+  @@index([questionId, createdAt])
+}
+
+model CommentLike {
+  id        String          @id @default(cuid())
+  userId    String
+  user      User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  commentId String
+  comment   QuestionComment @relation(fields: [commentId], references: [id], onDelete: Cascade)
+  createdAt DateTime        @default(now())
+
+  @@unique([userId, commentId])
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type      String   @default("INFO") // "INFO" | "SUPPORT" | "DUEL" | "GROUP" | "MISSION" | "BADGE"
+  title     String
+  body      String
+  link      String?
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([userId, isRead, createdAt])
+}
+
+model UserInventory {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  itemKey    String
+  itemType   String   // "FRAME" | "TITLE" | "BOOST"
+  acquiredAt DateTime @default(now())
+
+  @@unique([userId, itemKey])
+}
+
+model DailyMissionProgress {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  missionKey String
+  dateKey    String   // YYYY-MM-DD or YYYY-Wxx
+  progress   Int      @default(0)
+  target     Int
+  claimed    Boolean  @default(false)
+  updatedAt  DateTime @updatedAt
+
+  @@unique([userId, missionKey, dateKey])
+}
+
+model StudyGroup {
+  id             String            @id @default(cuid())
+  ownerId        String
+  owner          User              @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  name           String
+  description    String?
+  inviteCode     String            @unique
+  targetCategory String            @default("B")
+  createdAt      DateTime          @default(now())
+  members        GroupMember[]
+  assignments    GroupAssignment[]
+}
+
+model GroupMember {
+  id       String     @id @default(cuid())
+  groupId  String
+  group    StudyGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  userId   String
+  user     User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  joinedAt DateTime   @default(now())
+
+  @@unique([groupId, userId])
+}
+
+model GroupAssignment {
+  id           String     @id @default(cuid())
+  groupId      String
+  group        StudyGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  title        String
+  type         String     @default("TICKET") // "TICKET" | "CATEGORY" | "EXAM"
+  ticketNumber Int?
+  categoryId   Int?
+  dueDate      String?
+  createdAt    DateTime   @default(now())
+}
+
+model DuelRoom {
+  id              String            @id @default(cuid())
+  code            String            @unique
+  status          String            @default("WAITING") // "WAITING" | "ACTIVE" | "FINISHED"
+  questionIdsJson String            // JSON array of 10 question IDs
+  isBotMatch      Boolean           @default(false)
+  winnerId        String?
+  createdAt       DateTime          @default(now())
+  startedAt       DateTime?
+  finishedAt      DateTime?
+  participants    DuelParticipant[]
+}
+
+model DuelParticipant {
+  id            String    @id @default(cuid())
+  duelId        String
+  duel          DuelRoom  @relation(fields: [duelId], references: [id], onDelete: Cascade)
+  userId        String?
+  user          User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+  isBot         Boolean   @default(false)
+  displayName   String
+  score         Int       @default(0)
+  correctCount  Int       @default(0)
+  answeredCount Int       @default(0)
+  answersJson   String    @default("[]")
+  finishedAt    DateTime?
+
+  @@index([duelId])
+}
+
+model AdminAuditLog {
+  id         String   @id @default(cuid())
+  adminId    String
+  adminName  String
+  action     String
+  targetType String
+  targetId   String?
+  details    String?
+  createdAt  DateTime @default(now())
+}
+
+model PlatformAnnouncement {
+  id        String   @id @default(cuid())
+  title     String
+  message   String
+  tone      String   @default("INFO") // "INFO" | "SUCCESS" | "WARNING"
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+model CustomDriveVehicle {
+  id           String   @id @default(cuid())
+  slug         String   @unique
+  name         String
+  subtitle     String
+  badge        String   @default("Yangi GLB")
+  description  String
+  modelUrl     String
+  priceCoins   Int      @default(0)
+  isPremium    Boolean  @default(false)
+  maxSpeedKmh  Int      @default(110)
+  accelForce   Float    @default(10.0)
+  maxSteerRad  Float    @default(0.54)
+  wheelBase    Float    @default(2.65)
+  isElectric   Boolean  @default(false)
+  isPolice     Boolean  @default(false)
+  accentHex    String   @default("#22d3ee")
+  targetWidth  Float    @default(1.96)
+  targetHeight Float    @default(1.62)
+  targetLength Float    @default(4.35)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model MapPropPlacement {
+  id           String   @id @default(cuid())
+  mode         String   @default("all") // "avtodrom" | "city" | "freeroam" | "all"
+  category     String   @default("nature") // "nature" | "building" | "sign" | "custom"
+  label        String
+  modelUrl     String
+  x            Float
+  z            Float
+  y            Float    @default(0)
+  rotY         Float    @default(0)
+  scale        Float    @default(1)
+  targetHeight Float    @default(9)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+}
+
+model DriveRecord {
+  id              String   @id @default(cuid())
+  userId          String
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  mode            String   // "avtodrom" | "city" | "freeroam"
+  vehicleId       String
+  vehicleName     String
+  score           Int
+  elapsedSec      Int
+  passed          Boolean
+  violationsCount Int      @default(0)
+  quizCorrect     Int      @default(0)
+  quizTotal       Int      @default(0)
+  createdAt       DateTime @default(now())
+
+  @@index([mode, passed, score, elapsedSec])
+}
