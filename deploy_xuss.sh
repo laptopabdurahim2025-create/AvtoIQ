@@ -49,15 +49,15 @@ else
   "$NODE_BIN" -e 'const fs=require("fs");let t=fs.readFileSync(".env","utf8");t=/^PORT=/m.test(t)?t.replace(/^PORT=.*/m,"PORT="+process.argv[1]):t+"\nPORT="+process.argv[1]+"\n";fs.writeFileSync(".env",t)' "$API_PORT"
 fi
 
-npm install --no-audit --no-fund
-npx prisma generate
-npx prisma db push
-npx tsx src/prisma/seed.ts
+NODE_ENV=development npm install --include=dev --no-audit --no-fund
+npm run prisma:generate
+npm run prisma:push
+npm run seed
 npm run build
 
 echo "=== [4/6] Frontend build va ~/www/huste.xuss.uz ga joylash ==="
 cd "$APP_DIR/frontend"
-npm install --no-audit --no-fund
+NODE_ENV=development npm install --include=dev --no-audit --no-fund
 NODE_OPTIONS="--max-old-space-size=1024" npm run build
 
 mkdir -p "$WEB_DIR"
